@@ -1,0 +1,63 @@
+/* لوحة إدارة المحل */
+.adm-top{background:var(--ink);color:#F7F0E4;position:sticky;top:0;z-index:40}
+.adm-top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.adm-top b{font-family:"Aref Ruqaa",serif;font-size:20px}
+.adm-top .tag{font-size:11px;opacity:.6;letter-spacing:.14em}
+.adm-top .sp{flex:1}
+.adm-top a{font-size:13px;color:#F7F0E4;border:1px solid rgba(247,240,228,.3);border-radius:999px;padding:7px 14px}
+.adm-top a:hover{background:rgba(247,240,228,.12)}
+main.adm{padding:20px 0 60px}
+.gate{max-width:420px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.gate h1{font-size:24px;margin-bottom:6px}
+.gate p{font-size:13.5px;color:var(--soft);margin-bottom:16px}
+.gate input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);font-size:16px;margin-bottom:10px}
+.gate .btn{width:100%}
+.gate .hint{font-size:12px;color:var(--soft);margin-top:12px;text-align:center}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;color:var(--soft)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pane{display:none}
+.pane.on{display:block}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.bar h2{font-size:19px}
+.bar .sub{font-size:12.5px;color:var(--soft)}
+.card-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.row .th{width:56px;height:70px;border-radius:10px;overflow:hidden;background:var(--paper2)}
+.row .th img{width:100%;height:100%;object-fit:cover}
+.row .nm{font-size:14.5px;font-weight:600;line-height:1.4}
+.row .mt{font-size:11.5px;color:var(--soft);margin-top:2px}
+.row .acts{display:flex;gap:4px;align-items:center}
+.ico{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:#fff;display:grid;place-items:center;font-size:14px;line-height:1}
+.ico:hover{border-color:var(--clay);color:var(--clay)}
+.ico.del:hover{border-color:#b02a2a;color:#b02a2a}
+.ico[disabled]{opacity:.35;cursor:not-allowed}
+.cat-block{margin-bottom:18px}
+.cat-block h3{font-size:14px;color:var(--soft);letter-spacing:.08em;margin-bottom:8px;display:flex;justify-content:space-between}
+.field{display:grid;gap:5px;margin-bottom:12px}
+.field label{font-size:12px;font-weight:600;color:var(--soft)}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);font-size:14.5px;width:100%}
+.field textarea{min-height:90px;resize:vertical}
+.field .hint{font-size:11.5px;color:var(--soft)}
+.grid2{display:grid;gap:12px}
+.modal{position:fixed;inset:0;background:rgba(20,16,12,.55);display:none;z-index:100;padding:14px;overflow:auto}
+.modal.on{display:block}
+.modal-in{max-width:560px;margin:24px auto;background:var(--paper);border-radius:18px;padding:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.modal-in h2{font-size:19px;margin-bottom:14px}
+.modal-in .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.imgpick{display:flex;gap:10px;align-items:center}
+.imgpick .pv{width:64px;height:80px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line);flex:0 0 auto}
+.imgpick .pv img{width:100%;height:100%;object-fit:cover}
+.btn-danger{background:#b02a2a;color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th,.tbl td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line-soft)}
+.tbl th{font-size:11px;color:var(--soft);letter-spacing:.1em}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(92,107,79,.14);color:var(--olive);font-weight:600}
+.pill.off{background:rgba(35,31,27,.08);color:var(--soft)}
+.warn{font-size:12.5px;color:#8a4b2a;background:rgba(184,87,58,.08);border:1px dashed rgba(184,87,58,.4);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+@media (min-width:700px){
+  .grid2{grid-template-columns:1fr 1fr}
+  main.adm{padding:28px 0 70px}
+}

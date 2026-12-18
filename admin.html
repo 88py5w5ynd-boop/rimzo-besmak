@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة إدارة المحل — باسمك</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF6EE">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+
+<div class="adm-top">
+  <div class="wrap">
+    <b data-shop-name>باسمك</b><span class="tag">لوحة الإدارة</span>
+    <span class="sp"></span>
+    <a href="index.html">الموقع</a>
+  </div>
+</div>
+
+<main class="adm">
+  <div class="wrap">
+
+    <div class="gate" id="gate">
+      <h1 class="display">دخول صاحب المحل</h1>
+      <p>اكتب باسورد اللوحة. الباسورد الافتراضي <b>besmak2026</b> وتقدر تغيّره من الإعدادات.</p>
+      <form id="gate-form">
+        <input id="gate-pass" type="password" placeholder="الباسورد" autocomplete="current-password" required>
+        <button class="btn btn-primary" type="submit">دخول</button>
+      </form>
+      <p class="hint" id="gate-err" style="color:#b02a2a;display:none">الباسورد غلط، جرّب تاني.</p>
+    </div>
+
+    <div id="app" style="display:none">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="products" aria-selected="true">المنتجات</button>
+        <button role="tab" data-tab="cats" aria-selected="false">الأقسام</button>
+        <button role="tab" data-tab="offers" aria-selected="false">العروض</button>
+        <button role="tab" data-tab="settings" aria-selected="false">الإعدادات</button>
+        <button role="tab" data-tab="backup" aria-selected="false">نسخ احتياطي</button>
+      </div>
+
+      <div class="warn">التعديلات بتتحفظ في المتصفح ده بس (localStorage). لو فتحت الموقع من جهاز أو متصفح تاني هتشوف البيانات الأصلية — استخدم «تصدير» في تبويب النسخ الاحتياطي عشان تنقل الشغل.</div>
+
+      <section class="pane on" id="pane-products">
+        <div class="bar">
+          <div><h2>المنتجات</h2><span class="sub" id="prod-count"></span></div>
+          <button class="btn btn-primary btn-sm" id="add-prod">+ منتج جديد</button>
+        </div>
+        <div id="prod-list" class="list"></div>
+      </section>
+
+      <section class="pane" id="pane-cats">
+        <div class="bar"><div><h2>الأقسام</h2><span class="sub">الترتيب هنا هو ترتيب ظهورها في الموقع</span></div></div>
+        <form class="card-box" id="cat-form">
+          <div class="field"><label for="cat-name">اسم القسم الجديد</label><input id="cat-name" placeholder="مثلاً: ميداليات وسلاسل" required></div>
+          <button class="btn btn-primary btn-sm" type="submit">إضافة قسم</button>
+        </form>
+        <div id="cat-list" class="list"></div>
+      </section>
+
+      <section class="pane" id="pane-offers">
+        <div class="bar"><div><h2>العروض</h2><span class="sub">خصم منتج، خصم قسم، أو اشتري 2 والتالت هدية</span></div></div>
+        <form class="card-box" id="offer-form">
+          <div class="grid2">
+            <div class="field"><label for="o-type">نوع العرض</label>
+              <select id="o-type">
+                <option value="product">خصم على منتج</option>
+                <option value="category">خصم على قسم</option>
+                <option value="bogo">اشتري 2 والتالت هدية</option>
+              </select>
+            </div>
+            <div class="field"><label for="o-target">على إيه</label><select id="o-target"></select></div>
+          </div>
+          <div class="field" id="o-percent-wrap"><label for="o-percent">نسبة الخصم %</label><input id="o-percent" type="number" min="1" max="90" value="10"></div>
+          <div class="field"><label for="o-title">اسم العرض (بيظهر للزوار)</label><input id="o-title" placeholder="مثلاً: خصم 15% على البراويز"></div>
+          <button class="btn btn-primary btn-sm" type="submit">إضافة العرض</button>
+        </form>
+        <div id="offer-list" class="list"></div>
+      </section>
+
+      <section class="pane" id="pane-settings">
+        <div class="bar"><div><h2>الإعدادات</h2><span class="sub">بيانات المحل اللي بتظهر في الموقع</span></div></div>
+        <form class="card-box" id="set-form">
+          <div class="grid2">
+            <div class="field"><label for="s-name">اسم المحل</label><input id="s-name" required></div>
+            <div class="field"><label for="s-tagline">السطر تحت الاسم</label><input id="s-tagline"></div>
+            <div class="field"><label for="s-phone">رقم الموبايل (كما يظهر)</label><input id="s-phone" placeholder="0100 0000 0000"></div>
+            <div class="field"><label for="s-wa">رقم الواتساب بالكود الدولي</label><input id="s-wa" placeholder="201000000000"><span class="hint">مثال: 2010xxxxxxxx بدون + أو مسافات</span></div>
+          </div>
+          <div class="field"><label for="s-addr">العنوان</label><input id="s-addr"></div>
+          <div class="field"><label for="s-hours">المواعيد (سطر لكل يوم)</label><textarea id="s-hours" rows="3"></textarea></div>
+          <div class="field"><label for="s-deliv">التوصيل</label><input id="s-deliv"></div>
+          <div class="grid2">
+            <div class="field"><label for="s-curr">العملة</label><input id="s-curr" placeholder="ج.م"></div>
+            <div class="field"><label for="s-pass">باسورد اللوحة</label><input id="s-pass" type="text" autocomplete="off"><span class="hint">غيّره لأي كلمة انت فاكرها</span></div>
+          </div>
+          <button class="btn btn-primary" type="submit">حفظ الإعدادات</button>
+        </form>
+      </section>
+
+      <section class="pane" id="pane-backup">
+        <div class="bar"><div><h2>نسخ احتياطي</h2><span class="sub">نقل الشغل بين الأجهزة</span></div></div>
+        <div class="card-box">
+          <p style="font-size:13.5px;color:var(--soft);margin-bottom:12px">«تصدير» بينزّل ملف JSON فيه كل حاجة (منتجات، أقسام، عروض، إعدادات، صور). «استيراد» بيرجع الملف ده على أي جهاز.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" id="btn-export">تصدير JSON</button>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer">استيراد JSON<input type="file" id="file-import" accept="application/json,.json" hidden></label>
+            <button class="btn btn-danger btn-sm" id="btn-reset">رجوع للبيانات الأصلية</button>
+          </div>
+        </div>
+        <div class="card-box">
+          <h3 style="font-size:15px;margin-bottom:8px">ملخص</h3>
+          <table class="tbl" id="summary"></table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal-in">
+    <h2 id="modal-title">منتج</h2>
+    <form id="prod-form">
+      <div class="field"><label for="p-name">اسم المنتج</label><input id="p-name" required></div>
+      <div class="field"><label for="p-desc">الوصف</label><textarea id="p-desc" rows="3"></textarea></div>
+      <div class="grid2">
+        <div class="field"><label for="p-price">السعر</label><input id="p-price" type="number" min="0" step="1" required></div>
+        <div class="field"><label for="p-cat">القسم</label><select id="p-cat"></select></div>
+      </div>
+      <div class="field">
+        <label for="p-img">الصورة</label>
+        <div class="imgpick">
+          <div class="pv"><img id="p-preview" alt=""></div>
+          <div style="flex:1">
+            <input id="p-img" type="file" accept="image/*" style="font-size:13px">
+            <div class="hint" id="p-img-hint">بتتصغّر تلقائي وتتحفظ مع البيانات.</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="p-order">الترتيب داخل القسم</label><input id="p-order" type="number" min="1" step="1"></div>
+        <div class="field"><label for="p-feat">مختار في الرئيسية؟</label><select id="p-feat"><option value="no">لأ</option><option value="yes">أيوه</option></select></div>
+      </div>
+      <div class="field"><label for="p-active">ظاهر في المتجر؟</label><select id="p-active"><option value="yes">أيوه</option><option value="no">مخفي</option></select></div>
+      <div class="foot">
+        <button type="button" class="btn btn-ghost btn-sm" id="modal-cancel">إلغاء</button>
+        <button type="submit" class="btn btn-primary btn-sm">حفظ المنتج</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 /* الهيدر والفوتر والكروت */
 (function () {
+  var TRUCK_SVG = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7h10v8H3z\"/><path d=\"M13 10h4l3 3v2h-7z\"/><circle cx=\"7\" cy=\"17\" r=\"1.6\"/><circle cx=\"17\" cy=\"17\" r=\"1.6\"/></svg>";
   var S = window.BESMAK;
 
   function money(n) { return S.money(n); }
@@ -19,6 +20,8 @@
       '<span class="card-cat">' + S.esc(S.catName(p.categoryId)) + "</span>" +
       "<h3>" + S.esc(p.name) + "</h3>" +
       '<div class="price"><b>' + money(pr.final) + "</b>" + old + "</div>" +
+      '<span class="card-cta">اكتب الاسم واطلبه</span>' +
+      '<span class="card-deliv">' + TRUCK_SVG + ' توصيل المنصورة خلال يوم أو يومين</span>' +
       "</div></a>";
   }
 
@@ -107,4 +110,45 @@
   }
 
   window.UI = { cardHTML: cardHTML, renderGrid: renderGrid, toast: toast, renderShipTable: renderShipTable };
+})();
+
+/* تنقل سفلي على الموبايل */
+(function () {
+  function cartOpen() {
+    if (window.lamsaCart && window.lamsaCart.open) return window.lamsaCart.open();
+    if (window.BesmakCart && window.BesmakCart.open) return window.BesmakCart.open();
+    var b = document.querySelector('#cartBtn, [data-cart-open], .cartBtn, .cart-open');
+    if (b) b.click();
+  }
+  function mount() {
+    if (document.querySelector('.bottom-nav')) return;
+    var page = (location.pathname.split('/').pop() || 'index.html');
+    var nav = document.createElement('nav');
+    nav.className = 'bottom-nav';
+    nav.setAttribute('aria-label', 'تنقل سريع');
+    nav.innerHTML =
+      '<a href="index.html" class="' + (page === 'index.html' || page === '' ? 'on' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/></svg><span>الرئيسية</span></a>' +
+      '<a href="shop.html" class="' + (/^(shop|product)\.html$/.test(page) ? 'on' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.4 11.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 8Z"/><path d="M9 8V6.4a3 3 0 0 1 6 0V8"/></svg><span>المتجر</span></a>' +
+      '<a href="#" data-bn-cart><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L20 7H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>السلة</span><i class="bn-count" hidden>0</i></a>' +
+      '<a href="contact.html" class="' + (page === 'contact.html' ? 'on' : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>تواصل</span></a>';
+    document.body.appendChild(nav);
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-bn-cart]');
+      if (a) { e.preventDefault(); cartOpen(); }
+    });
+    var src = document.querySelector('#cartCount, [data-cart-count], .cart-count, #cartBadge');
+    var dst = nav.querySelector('.bn-count');
+    if (src && dst) {
+      function sync() {
+        var n = parseInt((src.textContent || '').trim(), 10);
+        if (!isNaN(n) && n > 0) { dst.hidden = false; dst.textContent = n; }
+        else { dst.hidden = true; }
+      }
+      sync();
+      new MutationObserver(sync).observe(src, { childList: true, characterData: true, subtree: true });
+      document.addEventListener('cart:change', function () { setTimeout(sync, 30); });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
 })();

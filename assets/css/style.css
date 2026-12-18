@@ -375,3 +375,25 @@ body.cart-locked{overflow:hidden}
 .btn{border-radius:999px}
 .pd-media{border-radius:20px;overflow:hidden;background:var(--sand)}
 .pd-media img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+
+/* ترقية: كارت أوضح + شريط طلب سفلي + تنقل */
+.card-cta{display:block;margin-top:10px;text-align:center;height:40px;line-height:40px;border-radius:10px;background:var(--clay);color:#fff;font-size:14px;font-weight:600}
+.card-cta:hover{background:var(--clay-d)}
+.card-deliv{display:flex;align-items:center;gap:5px;margin-top:7px;font-size:11.5px;color:var(--soft);line-height:1.3}
+.card-deliv svg{width:13px;height:13px;flex:0 0 13px;color:var(--gold)}
+.card .price s{white-space:nowrap}
+.sticky-buy{position:fixed;inset-inline:0;bottom:64px;z-index:65;display:none;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.98);border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(0,0,0,.5);transform:translateY(120%);transition:transform .25s ease}
+.sticky-buy.on{transform:translateY(0)}
+.sticky-buy .sb-price{margin-inline-end:auto;font-weight:700;font-size:16px}
+.sticky-buy .btn{height:44px;padding:0 22px}
+@media (max-width:759px){.sticky-buy{display:flex}}
+.bottom-nav{position:fixed;inset-inline:0;bottom:0;z-index:70;display:none;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid rgba(0,0,0,.09);box-shadow:0 -6px 22px -16px rgba(0,0,0,.45)}
+.bottom-nav a{position:relative;display:grid;justify-items:center;gap:2px;padding:6px 2px 4px;font-size:11px;font-weight:600;color:#7d6f63;text-decoration:none;border-radius:12px;font-family:inherit}
+.bottom-nav a svg{width:21px;height:21px}
+.bottom-nav a.on{color:var(--clay);background:rgba(184,87,58,.10)}
+.bottom-nav .bn-count{position:absolute;top:1px;inset-inline-end:calc(50% - 24px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--clay);color:#fff;font-size:10px;font-style:normal;line-height:16px;text-align:center}
+@media (max-width:759px){.bottom-nav{display:grid}body{padding-bottom:70px}}
+
+.card .price{gap:8px;align-items:baseline}
+.card .price b{font-size:17px}
+.badge{direction:ltr}

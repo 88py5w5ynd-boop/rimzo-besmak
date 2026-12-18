@@ -42,7 +42,7 @@ window.BESMAK_DEFAULTS = {
     { id:"gift-box", tags:["birthday","ramadan"], audience:["her", "family"], name:"صندوق هدايا محفور", price:300, categoryId:"wood", order:2, featured:false, active:true,
       image:"assets/products/gift-box.jpg",
       desc:"صندوق خشب بغطاء، الاسم محفور على الغطاء والتغليف جاهز للهدية على طول." },
-    { id:"keychain", tags:["graduation","birthday"], audience:["colleague", "him"], name:"ميدالية مفاتيح خشب بالاسم", price:90, categoryId:"small", order:1, featured:false, active:true,
+    { id:"keychain", tags:["graduation","birthday"], audience:["colleague", "him"], name:"ميدالية مفاتيح خشب بالاسم", price:120, categoryId:"small", order:1, featured:false, active:true,
       image:"assets/products/keychain.jpg",
       desc:"خشب خفيف بحلقة ستانلس، الاسم محفور على الوشين. أرخص هدية بالاسم وبتفرح." },
     { id:"necklace", tags:["wedding","anniversary"], audience:["her"], name:"سلسلة ستانلس بالاسم", price:260, categoryId:"small", order:2, featured:true, active:true,

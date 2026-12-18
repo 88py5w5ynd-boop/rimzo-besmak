@@ -143,4 +143,16 @@
   } else {
     UI.renderGrid(document.getElementById("related"), rel);
   }
+
+  (function stickyBar() {
+    var bar = document.createElement('div');
+    bar.className = 'sticky-buy';
+    bar.innerHTML = '<span class="sb-price">' + S.money(pr.final) + '</span><button type="button" class="btn btn-wa">اطلب بالاسم</button>';
+    document.body.appendChild(bar);
+    bar.querySelector('button').addEventListener('click', function () {
+      var f = document.getElementById('engrave');
+      if (f) { f.scrollIntoView({ block: 'center', behavior: 'smooth' }); f.focus({ preventScroll: true }); }
+    });
+    window.addEventListener('scroll', function () { bar.classList.toggle('on', window.scrollY > 280); }, { passive: true });
+  })();
 })();

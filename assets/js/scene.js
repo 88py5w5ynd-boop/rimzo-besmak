@@ -6,13 +6,14 @@ if (stage) boot(stage);
 
 function boot(stage) {
   let renderer;
+  const small = window.innerWidth < 700;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+    renderer = new THREE.WebGLRenderer({ antialias: !small, alpha: true, powerPreference: "low-power" });
   } catch (e) {
     stage.classList.add("no-webgl");
     return;
   }
-  const maxDpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.6 : 2);
+  const maxDpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.35 : 1.75);
   renderer.setPixelRatio(maxDpr);
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -103,24 +104,24 @@ function boot(stage) {
   function makeMug() {
     const group = new THREE.Group();
     const bodyMat = new THREE.MeshStandardMaterial({ color: 0xfaf3e6, roughness: 0.42, metalness: 0.02, side: THREE.DoubleSide });
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 0.94, 1.85, 56, 1, true), bodyMat);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 0.94, 1.85, small ? 28 : 56, 1, true), bodyMat);
     group.add(body);
 
     const inner = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.955, 0.9, 1.78, 40, 1, true),
+      new THREE.CylinderGeometry(0.955, 0.9, 1.78, small ? 22 : 40, 1, true),
       new THREE.MeshStandardMaterial({ color: 0xe8dcc6, roughness: 0.9, side: THREE.BackSide })
     );
     group.add(inner);
 
     const bottom = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.94, 0.94, 0.06, 56),
+      new THREE.CylinderGeometry(0.94, 0.94, 0.06, small ? 28 : 56),
       new THREE.MeshStandardMaterial({ color: 0xefe5d2, roughness: 0.6 })
     );
     bottom.position.y = -0.925;
     group.add(bottom);
 
     const rim = new THREE.Mesh(
-      new THREE.TorusGeometry(1.0, 0.042, 8, 56),
+      new THREE.TorusGeometry(1.0, 0.042, 6, small ? 28 : 56),
       new THREE.MeshStandardMaterial({ color: 0xf3e9d7, roughness: 0.35 })
     );
     rim.rotation.x = Math.PI / 2;
@@ -128,7 +129,7 @@ function boot(stage) {
     group.add(rim);
 
     const handle = new THREE.Mesh(
-      new THREE.TorusGeometry(0.42, 0.095, 8, 26, Math.PI * 1.45),
+      new THREE.TorusGeometry(0.42, 0.095, small ? 6 : 8, small ? 16 : 26, Math.PI * 1.45),
       new THREE.MeshStandardMaterial({ color: 0xf7efe0, roughness: 0.45 })
     );
     handle.position.set(0.98, 0.05, 0);
@@ -141,7 +142,7 @@ function boot(stage) {
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = 4;
     const engrave = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.004, 0.966, 1.05, 40, 1, true, -0.72, 1.44),
+      new THREE.CylinderGeometry(1.004, 0.966, 1.05, small ? 22 : 40, 1, true, -0.72, 1.44),
       new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false })
     );
     engrave.position.y = 0.06;
@@ -169,7 +170,7 @@ function boot(stage) {
     photo.position.set(0, 0.26, 0.085);
     group.add(photo);
     const sun = new THREE.Mesh(
-      new THREE.CircleGeometry(0.16, 24),
+      new THREE.CircleGeometry(0.16, small ? 14 : 24),
       new THREE.MeshBasicMaterial({ color: 0xb8573a, transparent: true, opacity: 0.5 })
     );
     sun.position.set(0.28, 0.62, 0.09);

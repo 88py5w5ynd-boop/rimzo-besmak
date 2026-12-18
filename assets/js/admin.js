@@ -126,7 +126,7 @@
     $("p-feat").value = p && p.featured ? "yes" : "no";
     $("p-active").value = p && p.active === false ? "no" : "yes";
     $("p-img").value = "";
-    $("p-preview").src = p ? p.image : "assets/products/mug-ceramic.jpg";
+    $("p-preview").src = p ? p.image : "assets/products/mug-ceramic.webp";
     $("p-img-hint").textContent = p ? "سيبها فاضية لو مش عايز تغيّر الصورة." : "بتتصغّر تلقائي وتتحفظ مع البيانات.";
     $("modal").classList.add("on");
     $("p-name").focus();
@@ -190,7 +190,7 @@
     } else {
       state.products.push(Object.assign({
         id: "p-" + Date.now().toString(36),
-        image: pendingImage || "assets/products/mug-ceramic.jpg"
+        image: pendingImage || "assets/products/mug-ceramic.webp"
       }, data));
     }
     save(); closeModal(); renderProducts(); renderSummary();

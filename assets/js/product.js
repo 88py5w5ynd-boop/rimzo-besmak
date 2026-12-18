@@ -48,7 +48,7 @@
         '<div class="field"><label for="engrave">الاسم المطلوب حفره</label>' +
           '<input id="engrave" type="text" maxlength="24" placeholder="اكتب الاسم هنا" required></div>' +
         '<div class="field"><label>الكمية</label>' +
-          '<div class="qty"><button type="button" id="minus" aria-label="تقليل">-</button><span id="qty">1</span><button type="button" id="plus" aria-label="زيادة">+</button></div>' +
+          '<div class="qty"><button type="button" id="plus" aria-label="زيادة">+</button><span id="qty">1</span><button type="button" id="minus" aria-label="تقليل">-</button></div>' +
         "</div>" +
         '<div class="total"><span id="total-note">الإجمالي</span><b id="total">' + S.money(pr.final) + "</b></div>" +
         '<button class="btn btn-wa" type="submit">اطلب على واتساب</button>' +

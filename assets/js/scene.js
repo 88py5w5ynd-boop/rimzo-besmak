@@ -93,7 +93,7 @@ function boot(stage) {
     } while (size > 14);
     ctx.save();
     ctx.shadowColor = "rgba(40,25,12,.35)";
-    ctx.shadowBlur = style === "plate" ? 2 : 5;
+    ctx.shadowBlur = style === "plate" ? 2 : 3;
     ctx.shadowOffsetY = 2;
     ctx.fillStyle = color;
     ctx.fillText(text, w / 2, h * (style === "plate" ? 0.54 : 0.5));
@@ -141,7 +141,7 @@ function boot(stage) {
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = 4;
     const engrave = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.998, 0.942, 1.05, 40, 1, true, -0.72, 1.44),
+      new THREE.CylinderGeometry(1.004, 0.966, 1.05, 40, 1, true, -0.72, 1.44),
       new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false })
     );
     engrave.position.y = 0.06;

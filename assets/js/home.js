@@ -57,4 +57,22 @@
   setTimeout(function () {
     if (!window.__besmak3d && stage) stage.classList.add("no-webgl");
   }, 5000);
+  var occ = S.load().occasions || [];
+  var occEl = document.getElementById("occ");
+  if (occEl) {
+    occEl.innerHTML = occ.map(function (o) {
+      var n = S.products().filter(function (p) { return (p.tags || []).indexOf(o.id) >= 0; }).length;
+      return '<a href="shop.html?tag=' + encodeURIComponent(o.id) + '"><span style="font-weight:600">' + S.esc(o.name) + '</span><span>' + n + ' منتج</span></a>';
+    }).join("");
+  }
+  var revs = S.load().reviews || [];
+  var revEl = document.getElementById("reviews");
+  if (revEl) {
+    revEl.innerHTML = revs.map(function (r) {
+      var st = "";
+      for (var i = 0; i < 5; i++) { st += i < r.stars ? "★" : "☆"; }
+      return '<div class="review"><div class="stars">' + st + '</div><p>' + S.esc(r.text) + '</p><small>' + S.esc(r.name) + ' — ' + S.esc(r.city) + '</small></div>';
+    }).join("");
+  }
+
 })();

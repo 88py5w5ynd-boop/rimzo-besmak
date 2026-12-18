@@ -3,6 +3,7 @@
   var params = new URLSearchParams(location.search);
   var active = params.get("cat") || "all";
   var sort = "default";
+  var tag = params.get("tag") || "";
   var cats = S.categories();
 
   if (active !== "all" && !cats.some(function (c) { return c.id === active; })) active = "all";
@@ -28,10 +29,13 @@
 
   function render() {
     var list = active === "all" ? S.products() : S.inCategory(active);
+    if (tag) list = list.filter(function (p) { return (p.tags || []).indexOf(tag) >= 0; });
     if (sort === "low") list = list.slice().sort(function (a, b) { return S.price(a).final - S.price(b).final; });
     if (sort === "high") list = list.slice().sort(function (a, b) { return S.price(b).final - S.price(a).final; });
     UI.renderGrid(document.getElementById("grid"), list);
-    document.getElementById("count").textContent = list.length + " منتج" + (active === "all" ? " في المتجر" : " في " + S.catName(active));
+    var tagName = "";
+    (S.load().occasions || []).forEach(function (o) { if (o.id === tag) tagName = o.name; });
+    document.getElementById("count").textContent = list.length + " منتج" + (tagName ? " في " + tagName : (active === "all" ? " في المتجر" : " في " + S.catName(active)));
   }
 
   filters.addEventListener("click", function (e) {

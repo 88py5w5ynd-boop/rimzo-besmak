@@ -50,6 +50,13 @@
         '<div class="field"><label>الكمية</label>' +
           '<div class="qty"><button type="button" id="plus" aria-label="زيادة">+</button><span id="qty">1</span><button type="button" id="minus" aria-label="تقليل">-</button></div>' +
         "</div>" +
+        '<div class="gift-opt">' +
+          '<div class="row2"><input type="checkbox" id="wrap" checked><label for="wrap" style="margin:0">تغليف هدية مجانًا</label></div>' +
+          '<label for="gift-note">رسالة على كارت الإهداء (اختياري)</label>' +
+          '<textarea id="gift-note" maxlength="160" placeholder="مثلًا: كل سنة وأنت أحلى — من سارة"></textarea>' +
+          '<label for="deliver">تاريخ التسليم المطلوب</label>' +
+          '<input type="date" id="deliver">' +
+        "</div>" +
         '<div class="total"><span id="total-note">الإجمالي</span><b id="total">' + S.money(pr.final) + "</b></div>" +
         '<button class="btn btn-wa" type="submit">اطلب على واتساب</button>' +
         '<p class="note">الطلب بيتبعت كرسالة واتساب فيها اسم المنتج والاسم المطلوب والسعر.</p>' +
@@ -59,6 +66,7 @@
         "<div><b>التغليف:</b> علبة هدية مجانًا مع كل طلب.</div>" +
         '<div><b>التوصيل:</b> <span id="deliv"></span></div>' +
         "<div><b>الدفع:</b> عند الاستلام داخل المنصورة.</div>" +
+        "<div><b>الاستبدال:</b> 3 أيام لو الاسم طلع غلط من عندنا.</div>" +
       "</div>" +
     "</div>";
 
@@ -84,7 +92,12 @@
     e.preventDefault();
     var name = document.getElementById("engrave").value.trim();
     if (!name) { document.getElementById("engrave").focus(); return; }
-    window.open(S.waLink(S.orderText(p, name, qty)), "_blank", "noopener");
+    var ex = {
+      wrap: document.getElementById("wrap").checked,
+      note: document.getElementById("gift-note").value.trim(),
+      date: document.getElementById("deliver").value
+    };
+    window.open(S.waLink(S.orderText(p, name, qty, ex)), "_blank", "noopener");
   });
 
   var rel = S.inCategory(p.categoryId).filter(function (x) { return x.id !== p.id; }).slice(0, 4);

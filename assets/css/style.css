@@ -269,3 +269,27 @@ form.msg textarea{min-height:110px;resize:vertical}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
+
+/* ===== شريط الإعلان + المناسبات + التقييمات + خيارات الهدية ===== */
+.announce{background:var(--ink);color:#F7F0E4;font-size:12px;letter-spacing:.02em;text-align:center;padding:7px 14px}
+.announce b{color:#F2C79A;font-weight:600}
+.occ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.occ a{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;font-size:14px;font-weight:600}
+.occ a:hover{border-color:var(--clay);color:var(--clay)}
+.occ a span{font-size:12px;color:var(--soft);font-weight:400}
+.reviews{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.review{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.stars{color:var(--gold);font-size:13px;letter-spacing:2px}
+.review p{font-size:14px;color:var(--ink);margin:6px 0 8px;line-height:1.7}
+.review small{font-size:12px;color:var(--soft)}
+.rate{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);margin-top:6px}
+.gift-opt{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--paper)}
+.gift-opt .row2{display:flex;align-items:center;gap:8px;font-size:14px}
+.gift-opt input[type="date"],.gift-opt textarea{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;font-size:14px;width:100%;margin-top:8px}
+.gift-opt textarea{min-height:64px;resize:vertical}
+.gift-opt label{font-size:12px;color:var(--soft);display:block;margin-top:8px}
+.policy{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+.policy div{border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13px;color:var(--soft);background:#fff}
+.policy b{color:var(--ink);display:block;margin-bottom:2px;font-size:13.5px}
+@media (min-width:560px){.occ{grid-template-columns:repeat(3,minmax(0,1fr))}.reviews{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:860px){.occ{grid-template-columns:repeat(6,minmax(0,1fr))}.policy{grid-template-columns:repeat(3,minmax(0,1fr))}}

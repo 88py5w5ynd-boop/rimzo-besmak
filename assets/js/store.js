@@ -129,7 +129,7 @@
     return "https://wa.me/" + num + "?text=" + encodeURIComponent(text || "");
   }
 
-  function orderText(p, name, qty) {
+  function orderText(p, name, qty, ex) {
     var t = total(p, qty);
     var s = load().settings;
     var lines = [
@@ -139,6 +139,10 @@
       "الكمية: " + t.qty
     ];
     if (t.free > 0) lines.push("عرض: " + t.bogo.title + " (مجاني: " + t.free + ")");
+    ex = ex || {};
+    if (ex.date) lines.push("تاريخ التسليم المطلوب: " + ex.date);
+    lines.push(ex.wrap === false ? "التغليف: من غير تغليف هدية" : "التغليف: علبة هدية");
+    if (ex.note) lines.push("رسالة الكارت: " + ex.note);
     lines.push("السعر: " + money(t.total) + (t.off ? " (بعد خصم " + t.off.percent + "%)" : ""));
     lines.push("الرابط: " + new URL("product.html?id=" + encodeURIComponent(p.id), location.href).href);
     return lines.join("\n");

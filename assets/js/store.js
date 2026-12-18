@@ -12,6 +12,8 @@
     s.categories = Array.isArray(s.categories) ? s.categories : clone(D.categories);
     s.products = Array.isArray(s.products) ? s.products : clone(D.products);
     s.offers = Array.isArray(s.offers) ? s.offers : clone(D.offers);
+    s.occasions = Array.isArray(s.occasions) ? s.occasions : clone(D.occasions || []);
+    s.reviews = Array.isArray(s.reviews) ? s.reviews : clone(D.reviews || []);
     s.categories.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
     s.products.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
     return s;

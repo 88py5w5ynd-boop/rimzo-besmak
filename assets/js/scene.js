@@ -63,7 +63,7 @@ function boot(stage) {
 
   function setText(str) {
     name = (str || "").trim().slice(0, 20) || "اسمك";
-    drawName(mug.texCanvas, name, "#6A4A33", "engrave");
+    drawName(mug.texCanvas, name, "#5B3A22", "engrave");
     mug.texture.needsUpdate = true;
     drawName(frame.plateCanvas, name, "#3A2A18", "plate");
     frame.plateTex.needsUpdate = true;
@@ -82,7 +82,7 @@ function boot(stage) {
       ctx.fillRect(0, 0, w, h);
     }
     const max = w * 0.84;
-    let size = Math.floor(h * (style === "plate" ? 0.52 : 0.3));
+    let size = Math.floor(h * (style === "plate" ? 0.52 : 0.34));
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.direction = "rtl";
@@ -96,7 +96,7 @@ function boot(stage) {
     ctx.shadowBlur = style === "plate" ? 2 : 5;
     ctx.shadowOffsetY = 2;
     ctx.fillStyle = color;
-    ctx.fillText(text, w / 2, h * (style === "plate" ? 0.54 : 0.52));
+    ctx.fillText(text, w / 2, h * (style === "plate" ? 0.54 : 0.5));
     ctx.restore();
   }
 
@@ -144,10 +144,10 @@ function boot(stage) {
       new THREE.CylinderGeometry(0.998, 0.942, 1.05, 40, 1, true, -0.72, 1.44),
       new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false })
     );
-    engrave.position.y = -0.02;
+    engrave.position.y = 0.06;
     group.add(engrave);
 
-    group.position.y = 0.08;
+    group.position.y = 0.02;
     return { group, texture, texCanvas };
   }
 
@@ -210,7 +210,7 @@ function boot(stage) {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.position.z = w / h < 0.85 ? 6.6 : 5.4;
+    camera.position.z = w / h < 1.1 ? 6.35 : 5.5;
     camera.updateProjectionMatrix();
   }
 

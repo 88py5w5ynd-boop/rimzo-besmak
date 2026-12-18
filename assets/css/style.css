@@ -71,7 +71,7 @@ ul{margin:0;padding:0;list-style:none}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--olive);background:rgba(92,107,79,.10);border:1px solid rgba(92,107,79,.18);padding:6px 12px;border-radius:999px;margin-bottom:16px}
 .hero h1{font-size:clamp(34px,9vw,62px);letter-spacing:-.5px}
 .hero h1 em{font-style:normal;color:var(--clay);position:relative;white-space:nowrap}
-.hero h1 em::after{content:"";position:absolute;inset-inline:0;bottom:.06em;height:.14em;background:rgba(184,87,58,.18);border-radius:4px}
+.hero h1 em::after{content:"";position:absolute;inset-inline:0;bottom:-.02em;height:.09em;background:rgba(184,87,58,.3);border-radius:4px}
 .hero-lede{margin-top:14px;font-size:16.5px;color:var(--soft);max-width:46ch}
 .namebox{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow);display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .namebox label{font-size:12px;font-weight:600;color:var(--soft);letter-spacing:.04em}

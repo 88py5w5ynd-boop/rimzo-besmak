@@ -479,3 +479,7 @@ body.cart-locked{overflow:hidden}
   .nav a,.drawer nav a{min-width:44px;justify-content:center}
   .crumbs a{min-height:36px;display:inline-flex;align-items:center;font-size:13px}
 }
+@media (max-width:759px){
+  .seg button{min-height:44px;min-width:52px;font-size:15px}
+  .namebox label{font-size:14px}
+}

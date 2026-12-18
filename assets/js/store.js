@@ -140,7 +140,7 @@
     ];
     if (t.free > 0) lines.push("عرض: " + t.bogo.title + " (مجاني: " + t.free + ")");
     lines.push("السعر: " + money(t.total) + (t.off ? " (بعد خصم " + t.off.percent + "%)" : ""));
-    lines.push("الرابط: " + location.origin + location.pathname + "?id=" + encodeURIComponent(p.id));
+    lines.push("الرابط: " + new URL("product.html?id=" + encodeURIComponent(p.id), location.href).href);
     return lines.join("\n");
   }
 

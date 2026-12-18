@@ -397,3 +397,7 @@ body.cart-locked{overflow:hidden}
 .card .price{gap:8px;align-items:baseline}
 .card .price b{font-size:17px}
 .badge{direction:ltr}
+
+.card .price{flex-wrap:nowrap}
+.card .price b{font-size:16px}
+.card .price s{font-size:12px;opacity:.8}

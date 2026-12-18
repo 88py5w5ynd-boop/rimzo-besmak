@@ -228,6 +228,7 @@ function boot(stage) {
     }
     pivot.position.y = Math.sin(t * 0.8) * 0.02;
     renderer.render(scene, camera);
+    if (!stage.classList.contains("ready")) stage.classList.add("ready");
     raf = requestAnimationFrame(loop);
   }
 

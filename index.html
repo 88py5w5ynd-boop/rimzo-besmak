@@ -49,8 +49,8 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="hero-eyebrow">حفر ليزر · وسط المنصورة</span>
-        <h1 class="display"><em>اسمك</em> محفور<br>على حاجة تفضل معاك</h1>
-        <p class="hero-lede">مجات، براويز، ولوحات خشب بنحفر عليها الاسم اللي تختاره. اكتب الاسم هنا وشوفه وهو بيتحفر قدامك، وبعدين ابعتلنا الطلب على واتساب.</p>
+        <h1 class="display">حفر أسماء<br>على مجات وبراويز ولوحات</h1>
+        <p class="hero-lede">بنحفر بالليزر على مجات وبراويز ولوحات خشب في المنصورة. اكتب الاسم تحت وشوفه على المنتج، وبعدها ابعت الطلب على واتساب.</p>
 
         <form class="namebox" id="engrave-form" autocomplete="off">
           <label for="engrave-input">اكتب الاسم اللي عايز تحفره</label>
@@ -166,7 +166,7 @@
       </div>
       <div class="cta">
         <div>
-          <h2 class="display">الهدية اللي عليها اسم، مش بتتنسى.</h2>
+          <h2 class="display">بنحفر بالليزر في المنصورة</h2>
           <p>اختار المنتج، اكتب الاسم، وابعت الطلب على واتساب في دقيقة.</p>
         </div>
         <a class="btn" href="shop.html">ابدأ من المتجر</a>
@@ -186,6 +186,25 @@
 
   <section class="section" style="padding-top:0">
     <div class="wrap">
+      <div class="label">هدية في دقيقة</div>
+      <div class="section-head">
+        <div>
+          <h2 class="display">٣ أسئلة وتلاقي الهدية</h2>
+          <p class="section-sub">اختار لمين، والمناسبة، والميزانية، وإحنا نرشّحلك من المتجر.</p>
+        </div>
+      </div>
+      <form class="quiz-form" id="quizForm">
+        <label class="field">لمين؟<select id="qAud" aria-label="لمين الهدية"></select></label>
+        <label class="field">المناسبة؟<select id="qCat" aria-label="المناسبة"></select></label>
+        <label class="field">الميزانية؟<select id="qBud" aria-label="الميزانية"></select></label>
+        <button class="btn btn-primary" type="submit">اقترح عليا</button>
+      </form>
+      <div class="quiz-out" id="quizOut" hidden aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
       <div class="label">06 / آراء العملاء</div>
       <div class="section-head">
         <div>
@@ -194,6 +213,7 @@
         </div>
       </div>
       <div class="reviews" id="reviews"></div>
+      <p class="note">التقييمات دي نصوص تجريبية للعرض — الأسماء والتواريخ مبدئية، وبتتغير من لوحة الإدارة.</p>
     </div>
   </section>
 
@@ -237,5 +257,6 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module" src="assets/js/scene.js"></script>
 <script src="assets/js/home.js"></script>
+<script src="assets/js/cart.js"></script>
 </body>
 </html>

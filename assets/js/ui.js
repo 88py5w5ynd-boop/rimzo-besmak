@@ -90,7 +90,21 @@
   document.addEventListener("DOMContentLoaded", function () {
     bindSettings();
     bindNav();
+    renderShipTable();
   });
 
-  window.UI = { cardHTML: cardHTML, renderGrid: renderGrid, toast: toast };
+
+  function renderShipTable() {
+    var box = document.querySelector('[data-ship-table]');
+    if (!box) return;
+    var z = S.zones();
+    if (!z.length) return;
+    box.innerHTML = '<table><thead><tr><th>المحافظة</th><th>الرسوم</th><th>المدة</th></tr></thead><tbody>' +
+      z.map(function (x) {
+        return '<tr><td><b>' + S.esc(x.name) + '</b>' + (x.note ? '<small>' + S.esc(x.note) + '</small>' : '') + '</td>' +
+          '<td>' + S.money(x.price) + '</td><td>' + S.esc(x.eta) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  window.UI = { cardHTML: cardHTML, renderGrid: renderGrid, toast: toast, renderShipTable: renderShipTable };
 })();

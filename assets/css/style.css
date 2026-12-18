@@ -293,3 +293,85 @@ form.msg textarea{min-height:110px;resize:vertical}
 .policy b{color:var(--ink);display:block;margin-bottom:2px;font-size:13.5px}
 @media (min-width:560px){.occ{grid-template-columns:repeat(3,minmax(0,1fr))}.reviews{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:860px){.occ{grid-template-columns:repeat(6,minmax(0,1fr))}.policy{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---------- سلة الطلب ---------- */
+.cart-btn{position:relative;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.cart-btn svg{width:20px;height:20px}
+.cart-n{position:absolute;top:-5px;left:-5px;min-width:19px;height:19px;padding:0 4px;border-radius:999px;background:var(--clay);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.cart-n.on{opacity:1}
+.cart-overlay{position:fixed;inset:0;background:rgba(35,31,27,.42);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s;z-index:80}
+.cart-overlay.on{opacity:1;visibility:visible}
+.cart-drawer{position:fixed;top:0;bottom:0;left:0;width:min(410px,94vw);background:var(--paper);z-index:90;display:flex;flex-direction:column;transform:translateX(-102%);transition:transform .32s cubic-bezier(.22,.61,.36,1);box-shadow:0 0 60px -20px rgba(35,31,27,.45)}
+.cart-drawer.on{transform:none}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line-soft)}
+.cart-head b{font-family:'Aref Ruqaa',serif;font-size:1.15rem}
+.cart-x{border:1px solid var(--line);background:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:14px;color:var(--ink)}
+.cart-body{flex:1;overflow:auto;padding:14px 18px;display:grid;gap:12px;align-content:start}
+.cart-empty{text-align:center;color:var(--soft);font-size:13.5px;line-height:1.9;padding:40px 10px}
+.cart-line{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:start;background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);padding:8px}
+.cart-line img{width:64px;height:76px;object-fit:cover;border-radius:10px;background:var(--sand)}
+.cart-line-in{display:grid;gap:3px;min-width:0}
+.cart-line-in b{font-size:13.5px;line-height:1.4}
+.cart-line-in small{font-size:11.5px;color:var(--soft)}
+.cart-qty{display:inline-flex;align-items:center;gap:8px;margin-top:4px}
+.cart-qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;line-height:1}
+.cart-line-end{display:grid;gap:6px;justify-items:end}
+.cart-line-end .price{font-size:13px;font-weight:600;color:var(--clay)}
+.cart-del{border:0;background:none;color:var(--soft);font-size:11.5px;text-decoration:underline;cursor:pointer}
+.cart-foot{border-top:1px solid var(--line-soft);padding:12px 18px 16px;display:grid;gap:8px;background:var(--paper2)}
+.cart-zone{display:grid;gap:5px;background:#fff;border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px;margin-bottom:4px}
+.cart-zone label{font-size:12px;font-weight:600;color:var(--soft);display:grid;gap:5px}
+.cart-zone select{border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit;font-size:13.5px;background:var(--paper)}
+.cart-note{font-size:11.5px;color:var(--soft);line-height:1.6}
+.cart-gift{border:1px solid var(--line-soft);border-radius:12px;background:#fff;padding:9px 12px;font-size:12.5px}
+.cart-gift summary{cursor:pointer;font-weight:600;color:var(--clay)}
+.cart-gift summary span{font-weight:400;color:var(--soft)}
+.cart-gift-grid{display:grid;gap:8px;margin-top:10px}
+@media(min-width:520px){.cart-gift-grid{grid-template-columns:1fr 1fr}}
+.cart-gift-grid label{display:grid;gap:4px;font-size:11.5px;color:var(--soft)}
+.cart-gift-grid input,.cart-gift-grid textarea{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:13px;background:var(--paper)}
+.cart-gift-grid textarea{min-height:58px;resize:vertical}
+.c-gift{width:100%}
+.c-full{grid-column:1/-1}
+.cart-sum{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft)}
+.cart-sum-total{font-size:15px;color:var(--ink);font-weight:700;border-top:1px dashed var(--line);padding-top:7px;margin-top:2px}
+body.cart-locked{overflow:hidden}
+.btn-block{display:block;width:100%;text-align:center}
+
+/* ---------- هدية في دقيقة + شحن + باكدج ---------- */
+.quiz-form{display:grid;gap:10px;background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+@media(min-width:760px){.quiz-form{grid-template-columns:1fr 1fr 1fr auto;align-items:end;padding:16px 18px}}
+.quiz-form .field{display:grid;gap:5px;font-size:12px;color:var(--soft)}
+.quiz-form select{border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:13.5px;background:var(--paper)}
+.quiz-form .btn{justify-content:center}
+.quiz-out{margin-top:14px}
+.quiz-list{display:grid;gap:10px}
+@media(min-width:760px){.quiz-list{grid-template-columns:repeat(3,1fr)}}
+.quiz-card{display:grid;grid-template-columns:70px 1fr;gap:11px;align-items:center;background:#fff;border:1px solid var(--line-soft);border-radius:var(--r);padding:9px}
+.quiz-card img{width:70px;height:84px;object-fit:cover;border-radius:10px;background:var(--sand)}
+.quiz-card b{font-size:13.5px;line-height:1.4;display:block}
+.quiz-card small{font-size:11.5px;color:var(--soft);display:block;margin-top:2px}
+.quiz-card .price{font-size:13px;color:var(--clay);font-weight:600;display:block;margin-top:4px}
+.quiz-card .price s{color:var(--soft);font-weight:400;font-size:11.5px}
+.quiz-card .btn{grid-column:2;justify-self:start;margin-top:6px}
+.ship-table{overflow-x:auto;margin:12px 0}
+.ship-table table{width:100%;border-collapse:collapse;font-size:13px;min-width:400px}
+.ship-table th{text-align:start;font-size:11.5px;color:var(--soft);font-weight:600;padding:7px 8px;border-bottom:1px solid var(--line)}
+.ship-table td{padding:9px 8px;border-bottom:1px dashed var(--line-soft);vertical-align:top}
+.ship-table td small{display:block;font-size:11px;color:var(--soft);margin-top:2px}
+.ship-panel{margin:18px 0}
+.bundle-box{margin:12px 0;padding:12px 14px;border:1px dashed var(--clay);border-radius:12px;background:#fff}
+.bundle-box>b{font-size:12.5px;color:var(--clay)}
+.bundle-box ul{display:grid;gap:5px;margin:8px 0;font-size:13px}
+.bundle-box li{display:flex;justify-content:space-between;gap:10px}
+.bundle-box li span:last-child{color:var(--soft)}
+.bundle-box p{font-size:12px;color:var(--olive);font-weight:600}
+.bundle-box s{color:var(--soft);font-weight:400}
+
+/* ---------- تمريرة دفء ---------- */
+.card{border:0;box-shadow:0 16px 36px -30px rgba(35,31,27,.5);border-radius:18px;overflow:hidden}
+.card-media{aspect-ratio:4/5;background:var(--sand)}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block}
+.btn{border-radius:999px}
+.pd-media{border-radius:20px;overflow:hidden;background:var(--sand)}
+.pd-media img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;display:block}

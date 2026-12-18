@@ -14,6 +14,8 @@
     s.offers = Array.isArray(s.offers) ? s.offers : clone(D.offers);
     s.occasions = Array.isArray(s.occasions) ? s.occasions : clone(D.occasions || []);
     s.reviews = Array.isArray(s.reviews) ? s.reviews : clone(D.reviews || []);
+    s.shipping = Array.isArray(s.shipping) ? s.shipping : clone(D.shipping || []);
+    s.audiences = Array.isArray(s.audiences) ? s.audiences : clone(D.audiences || []);
     s.categories.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
     s.products.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
     return s;
@@ -150,11 +152,126 @@
     return lines.join("\n");
   }
 
+
+  /* ---------- السلة والهدية والشحن ---------- */
+  var CART_KEY = "besmak_cart_v1";
+  var GIFT_KEY = "besmak_gift_v1";
+
+  function cartRead() {
+    try {
+      var raw = localStorage.getItem(CART_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (l) { return l && l.id && Number(l.qty) > 0; })
+        .map(function (l) {
+          return { id: String(l.id), qty: Math.max(1, Math.min(99, Number(l.qty) || 1)), engrave: String(l.engrave || "") };
+        });
+    } catch (e) { return []; }
+  }
+  function cartWrite(arr) {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(arr)); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent("cart:change")); } catch (e) {}
+  }
+  function addToCart(id, qty, engrave) {
+    var arr = cartRead();
+    var found = arr.filter(function (l) { return l.id === id && (l.engrave || "") === (engrave || ""); })[0];
+    if (found) found.qty = Math.min(99, found.qty + Math.max(1, Number(qty) || 1));
+    else arr.push({ id: id, qty: Math.max(1, Number(qty) || 1), engrave: engrave || "" });
+    cartWrite(arr);
+  }
+  function setQty(id, qty, engrave) {
+    var arr = cartRead().map(function (l) {
+      if (l.id === id && (l.engrave || "") === (engrave || "")) l.qty = Math.max(0, Math.min(99, Number(qty) || 0));
+      return l;
+    }).filter(function (l) { return l.qty > 0; });
+    cartWrite(arr);
+  }
+  function removeLine(id, engrave) {
+    cartWrite(cartRead().filter(function (l) { return !(l.id === id && (l.engrave || "") === (engrave || "")); }));
+  }
+  function clearCart() { cartWrite([]); }
+  function cartCount() { return cartRead().reduce(function (s, l) { return s + l.qty; }, 0); }
+
+  function giftGet() {
+    var g = {};
+    try { g = JSON.parse(localStorage.getItem(GIFT_KEY) || "{}") || {}; } catch (e) { g = {}; }
+    return {
+      sender: g.sender || "", recipient: g.recipient || "", recipientPhone: g.recipientPhone || "",
+      zone: g.zone || "", note: g.note || "", date: g.date || "", wrap: g.wrap !== false
+    };
+  }
+  function giftSet(patch) {
+    var g = giftGet();
+    Object.keys(patch || {}).forEach(function (k) { g[k] = patch[k]; });
+    try { localStorage.setItem(GIFT_KEY, JSON.stringify(g)); } catch (e) {}
+    return g;
+  }
+
+  function zones() { return load().shipping || []; }
+  function zone(id) { return id ? zones().filter(function (z) { return z.id === id; })[0] || null : null; }
+
+  function bundleItems(p) {
+    if (!p || !Array.isArray(p.bundle) || !p.bundle.length) return [];
+    return p.bundle.map(function (b) {
+      var it = product(b.id);
+      return it ? { product: it, qty: Math.max(1, Number(b.qty) || 1) } : null;
+    }).filter(Boolean);
+  }
+  function bundleSum(p) {
+    return bundleItems(p).reduce(function (s, it) { return s + it.product.price * it.qty; }, 0);
+  }
+
+  function cartLines() {
+    return cartRead().map(function (l) {
+      var p = product(l.id);
+      if (!p) return null;
+      var t = total(p, l.qty);
+      return { p: p, qty: l.qty, unit: t.unit, free: t.free, total: t.total, engrave: l.engrave || "", listTotal: t.base * l.qty };
+    }).filter(Boolean);
+  }
+  function cartTotals() {
+    var lines = cartLines();
+    var subtotal = 0, count = 0;
+    lines.forEach(function (l) { subtotal += l.total; count += l.qty; });
+    var g = giftGet();
+    var z = zone(g.zone);
+    var shipping = z ? Number(z.price) || 0 : 0;
+    return { lines: lines, subtotal: subtotal, count: count, shipping: shipping, zone: z, total: subtotal + shipping };
+  }
+
+  function cartMessage() {
+    var t = cartTotals();
+    if (!t.lines.length) return "";
+    var s = load().settings;
+    var g = giftGet();
+    var rows = t.lines.map(function (l) {
+      var line = "• " + l.p.name + " × " + l.qty + (l.free ? " (+" + l.free + " هدية)" : "") + " = " + money(l.total);
+      if (l.engrave) line += "\n   الاسم المطلوب حفره: " + l.engrave;
+      return line;
+    });
+    var out = ["السلام عليكم " + s.shopName + " 👋", "عايز أطلب:", rows.join("\n"),
+      "\nالإجمالي قبل التوصيل: " + money(t.subtotal),
+      "التوصيل" + (t.zone ? " (" + t.zone.name + " · " + t.zone.eta + ")" : " (المحافظة لسه مش محددة)") + ": " + (t.zone ? money(t.shipping) : "—"),
+      "الإجمالي: " + money(t.total)];
+    var gift = [];
+    if (g.sender) gift.push("المرسل: " + g.sender);
+    if (g.recipient) gift.push("المستلم: " + g.recipient);
+    if (g.recipientPhone) gift.push("تليفون المستلم: " + g.recipientPhone);
+    gift.push(g.wrap ? "التغليف: علبة هدية" : "التغليف: من غير تغليف هدية");
+    if (g.date) gift.push("تاريخ التسليم المطلوب: " + g.date);
+    if (g.note) gift.push("رسالة الكارت: " + g.note);
+    out.push("\n— تفاصيل الهدية —\n" + gift.join("\n"));
+    return out.join("\n");
+  }
+
   window.BESMAK = {
     KEY: KEY, load: load, save: save, reset: reset, defaults: function () { return clone(D); },
     money: money, esc: esc, categories: categories, catName: catName, products: products,
     inCategory: inCategory, product: product, activeOffers: activeOffers, discountFor: discountFor,
     bogoFor: bogoFor, price: price, total: total, waLink: waLink, orderText: orderText,
-    toast: function () {}
+    toast: function () {},
+    cart: { read: cartRead, add: addToCart, setQty: setQty, remove: removeLine, clear: clearCart, count: cartCount, lines: cartLines, totals: cartTotals, message: cartMessage },
+    gift: { get: giftGet, set: giftSet },
+    zones: zones, zone: zone, bundleItems: bundleItems, bundleSum: bundleSum
   };
 })();

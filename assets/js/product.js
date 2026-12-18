@@ -15,6 +15,13 @@
 
   var pr = S.price(p);
   var bogo = S.bogoFor(p);
+  var bItems = S.bundleItems(p);
+  var bSum = S.bundleSum(p);
+  var bundleBox = bItems.length
+    ? '<div class="bundle-box"><b>الباكدج فيه:</b><ul>' + bItems.map(function (it) {
+        return '<li><span>' + S.esc(it.product.name) + ' × ' + it.qty + '</span><span>' + S.money(it.product.price * it.qty) + '</span></li>';
+      }).join('') + '</ul><p>لو طلبتهم لوحدهم: <s>' + S.money(bSum) + '</s> — مع الباكدج بتوفر ' + S.money(Math.max(0, bSum - pr.final)) + '</p></div>'
+    : '';
   var cat = S.catName(p.categoryId);
 
   document.title = p.name + " — باسمك";
@@ -40,10 +47,11 @@
       '<span class="card-cat">' + S.esc(cat) + "</span>" +
       '<h1 class="display">' + S.esc(p.name) + "</h1>" +
       '<div class="pd-price"><b>' + S.money(pr.final) + "</b>" +
-        (pr.off ? "<s>" + S.money(pr.base) + "</s>" : "") +
+        ((pr.off || bSum > pr.final) ? "<s>" + S.money(bSum > pr.final ? bSum : pr.base) + "</s>" : "") +
       "</div>" +
       offerNote +
       '<p class="pd-desc">' + S.esc(p.desc || "") + "</p>" +
+      bundleBox +
       '<form class="order" id="order-form">' +
         '<div class="field"><label for="engrave">الاسم المطلوب حفره</label>' +
           '<input id="engrave" type="text" maxlength="24" placeholder="اكتب الاسم هنا" required></div>' +
@@ -56,10 +64,14 @@
           '<textarea id="gift-note" maxlength="160" placeholder="مثلًا: كل سنة وأنت أحلى — من سارة"></textarea>' +
           '<label for="deliver">تاريخ التسليم المطلوب</label>' +
           '<input type="date" id="deliver">' +
+          '<label for="recipient">اسم المستلم</label>' +
+          '<input id="recipient" type="text" maxlength="40" placeholder="اسم اللي هتوصله">' +
+          '<label for="recipient-phone">تليفون المستلم <span class="note">(اختياري)</span></label>' +
+          '<input id="recipient-phone" type="tel" inputmode="tel" maxlength="20" placeholder="01xxxxxxxxx">' +
         "</div>" +
         '<div class="total"><span id="total-note">الإجمالي</span><b id="total">' + S.money(pr.final) + "</b></div>" +
-        '<button class="btn btn-wa" type="submit">اطلب على واتساب</button>' +
-        '<p class="note">الطلب بيتبعت كرسالة واتساب فيها اسم المنتج والاسم المطلوب والسعر.</p>' +
+        '<button class="btn btn-wa" type="submit">أضف للسلة وكمّل الطلب</button>' +
+        '<p class="note">المنتج بيتضاف للسلة، وبعدها تختار المحافظة وتشوف التوصيل في الإجمالي قبل ما تبعت الطلب على واتساب.</p>' +
       "</form>" +
       '<div class="pd-meta">' +
         "<div><b>الحفر:</b> ليزر، ثابت مع الاستخدام والغسيل.</div>" +
@@ -92,13 +104,38 @@
     e.preventDefault();
     var name = document.getElementById("engrave").value.trim();
     if (!name) { document.getElementById("engrave").focus(); return; }
-    var ex = {
+    var rec = document.getElementById("recipient");
+    var recPhone = document.getElementById("recipient-phone");
+    S.gift.set({
       wrap: document.getElementById("wrap").checked,
       note: document.getElementById("gift-note").value.trim(),
-      date: document.getElementById("deliver").value
-    };
-    window.open(S.waLink(S.orderText(p, name, qty, ex)), "_blank", "noopener");
+      date: document.getElementById("deliver").value,
+      recipient: rec ? rec.value.trim() : "",
+      recipientPhone: recPhone ? recPhone.value.trim() : ""
+    });
+    S.cart.add(p.id, qty, name);
+    if (window.BesmakCart) window.BesmakCart.open();
   });
+
+  /* تقييمات المنتج */
+  var allRevs = S.load().reviews || [];
+  var prRevs = allRevs.filter(function (r) { return !r.product || r.product === p.id; });
+  if (prRevs.length) {
+    var sec = document.createElement('section');
+    sec.className = 'section';
+    sec.style.paddingTop = '10px';
+    sec.innerHTML = '<div class="wrap"><div class="sec-head"><div><span class="eyebrow">تقييمات</span>' +
+      '<h2 class="display" style="font-size:1.5rem">اللي طلبوه قالوا إيه</h2></div></div>' +
+      '<div class="reviews">' + prRevs.map(function (r) {
+        var st = '';
+        for (var i = 0; i < 5; i++) st += i < r.stars ? '★' : '☆';
+        return '<div class="review"><div class="stars">' + st + '</div><p>' + S.esc(r.text) + '</p>' +
+          '<small>' + S.esc(r.name) + ' — ' + S.esc(r.city || '') + (r.date ? ' · ' + S.esc(r.date) : '') + '</small></div>';
+      }).join('') + '</div>' +
+      '<p class="note">التقييمات دي نصوص تجريبية للعرض — الأسماء والتواريخ مبدئية، وبتتغير من لوحة الإدارة.</p></div>';
+    var relWrap = document.getElementById('related-wrap');
+    if (relWrap) relWrap.parentNode.insertBefore(sec, relWrap);
+  }
 
   var rel = S.inCategory(p.categoryId).filter(function (x) { return x.id !== p.id; }).slice(0, 4);
   if (!rel.length) {

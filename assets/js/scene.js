@@ -13,7 +13,7 @@ function boot(stage) {
     stage.classList.add("no-webgl");
     return;
   }
-  const maxDpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.35 : 1.75);
+  const maxDpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.25 : 1.45);
   renderer.setPixelRatio(maxDpr);
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;

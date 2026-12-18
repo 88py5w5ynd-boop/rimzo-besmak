@@ -117,26 +117,6 @@
     if (window.BesmakCart) window.BesmakCart.open();
   });
 
-  /* تقييمات المنتج */
-  var allRevs = S.load().reviews || [];
-  var prRevs = allRevs.filter(function (r) { return !r.product || r.product === p.id; });
-  if (prRevs.length) {
-    var sec = document.createElement('section');
-    sec.className = 'section';
-    sec.style.paddingTop = '10px';
-    sec.innerHTML = '<div class="wrap"><div class="sec-head"><div><span class="eyebrow">تقييمات</span>' +
-      '<h2 class="display" style="font-size:1.5rem">اللي طلبوه قالوا إيه</h2></div></div>' +
-      '<div class="reviews">' + prRevs.map(function (r) {
-        var st = '';
-        for (var i = 0; i < 5; i++) st += i < r.stars ? '★' : '☆';
-        return '<div class="review"><div class="stars">' + st + '</div><p>' + S.esc(r.text) + '</p>' +
-          '<small>' + S.esc(r.name) + ' — ' + S.esc(r.city || '') + (r.date ? ' · ' + S.esc(r.date) : '') + '</small></div>';
-      }).join('') + '</div>' +
-      '<p class="note">التقييمات دي نصوص تجريبية للعرض — الأسماء والتواريخ مبدئية، وبتتغير من لوحة الإدارة.</p></div>';
-    var relWrap = document.getElementById('related-wrap');
-    if (relWrap) relWrap.parentNode.insertBefore(sec, relWrap);
-  }
-
   var rel = S.inCategory(p.categoryId).filter(function (x) { return x.id !== p.id; }).slice(0, 4);
   if (!rel.length) {
     document.getElementById("related-wrap").style.display = "none";

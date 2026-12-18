@@ -7,7 +7,7 @@ window.BESMAK_DEFAULTS = {
     whatsapp: "201000000000",
     address: "شارع الجمهورية، وسط البلد، المنصورة، الدقهلية",
     hours: "السبت – الخميس: 10ص – 10م\nالجمعة: 2م – 10م",
-    delivery: "توصيل داخل المنصورة خلال 24–48 ساعة، والشحن لباقي المحافظات 2–4 أيام.",
+    delivery: "توصيل داخل المنصورة خلال ⁦24-48⁩ ساعة، والشحن لباقي المحافظات ⁦2-4⁩ أيام.",
     adminPassword: "besmak2026",
     currency: "ج.م"
   },
@@ -75,11 +75,7 @@ window.BESMAK_DEFAULTS = {
     { id:"ramadan", name:"رمضان والأعياد" },
     { id:"anniversary", name:"ذكرى سنوية" }
   ],
-  reviews: [
-    { name:"منة", city:"المنصورة", date:"نوفمبر ٢٠٢٦", product:"mug-ceramic", stars:5, text:"طلبت مج بالاسم لتخرج أخويا، الحفر طلع أحلى من الصور والتغليف كان تحفة." },
-    { name:"أحمد ش.", city:"طلخا", date:"أكتوبر ٢٠٢٦", product:"", stars:5, text:"البرواز وصل في يومين والاسم محفور بجد مش استيكر. اتصلوا بيا يأكدوا الاسم قبل الحفر." },
-    { name:"سارة", city:"المنصورة", date:"سبتمبر ٢٠٢٦", product:"keychain", stars:4, text:"طلبت ٣ ميداليات لأصحابي، السعر حلو والتغليف نضيف. هطلب تاني." }
-  ],
+  reviews: [],
   offers: [
     { id:"o-frames", type:"category", target:"frames", percent:15, title:"خصم 15% على البراويز", active:true },
     { id:"o-mug", type:"product", target:"mug-ceramic", percent:10, title:"خصم 10% على مج السيراميك", active:true },

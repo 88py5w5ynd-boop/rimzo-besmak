@@ -434,3 +434,48 @@ body.cart-locked{overflow:hidden}
   input:not([type="checkbox"]):not([type="radio"]),select,textarea{min-height:44px}
   .ship-table table{font-size:12.5px}
 }
+
+/* ضبط نهائي: نص اساسي 16px واهداف لمس 44px + سطر الفوتر */
+.foot-line{display:block;font-size:12.5px;color:#6b6b6b;line-height:1.7}
+.credit{font-size:12.5px;color:#6b6b6b;letter-spacing:.02em}
+@media (max-width:759px){
+  body{font-size:16px}
+  p,li,.prose p,.section-sub{font-size:16px}
+  .note,.small,.card-cat,.eyebrow,.label{font-size:13px}
+  .card-name,.product-name{font-size:17px}
+  .price,.card-price{font-size:16px}
+  .btn{font-size:16px;min-height:46px}
+  .btn-sm{font-size:15px;min-height:44px}
+  .card-add{font-size:16px;height:48px}
+  .chip{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+  .foot-col a{font-size:16px;padding:8px 0;display:inline-block}
+  .foot-brand p{font-size:15px}
+  .kv b,.kv small,.hours div{font-size:16px}
+  .bottom-nav a{font-size:12.5px;min-height:48px}
+  .ship-table table{font-size:14px}
+  .qty button{width:44px;height:44px}
+  .foot-bottom{font-size:13px}
+}
+@media (max-width:759px){
+  .announce{font-size:13.5px;padding:8px 12px;line-height:1.6}
+  .brand{min-height:44px}
+  .brand-name b{font-size:23px}
+  .brand-name span{font-size:12px}
+  .burger{width:44px;height:44px}
+  .top-wa{min-height:44px;font-size:15px}
+  .drawer nav a{min-height:48px;display:flex;align-items:center;font-size:17px}
+  .drawer nav a.btn{justify-content:center}
+  .muted,.section-sub{font-size:16px}
+  .note{font-size:13.5px}
+  .hero-eyebrow,.label{font-size:13px}
+  .ship-table th{font-size:14px}
+  .ship-table td{font-size:15px}
+  .ship-table td small{font-size:13px}
+  .policy div{font-size:16px}
+  .kv div{font-size:16px}
+}
+@media (max-width:759px){
+  .namebox button,.namebox-row button{min-height:44px;padding:0 14px}
+  .nav a,.drawer nav a{min-width:44px;justify-content:center}
+  .crumbs a{min-height:36px;display:inline-flex;align-items:center;font-size:13px}
+}

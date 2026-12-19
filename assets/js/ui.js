@@ -69,6 +69,7 @@
       el.setAttribute("rel", "noopener");
     });
     document.querySelectorAll("[data-tel]").forEach(function (el) {
+      if (!s.phone) { el.remove(); return; }
       el.setAttribute("href", "tel:+" + String(s.phone).replace(/[^\d]/g, "").replace(/^0/, "20"));
     });
     document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });

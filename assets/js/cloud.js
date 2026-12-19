@@ -6,6 +6,7 @@
   var SUPA = 'https://synmqwwtpxarffkrhpkz.supabase.co';
   var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN5bm1xd3d0cHhhcmZma3JocGt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1OTgzNzgsImV4cCI6MjExMzE3NDM3OH0.g0cvCsb8FfA7zJPsgdCg65FKiLKEyB9eb1SM6FUKVHQ';
   var SESS = 'cloud_sess_v1';
+  var OWNER_EMAIL = 'owner@rimzo.shop';
   var isAdmin = /admin\.html$/.test(location.pathname);
   var rowUrl = SUPA + '/rest/v1/site_data?site_id=eq.' + encodeURIComponent(SITE) + '&key=eq.' + encodeURIComponent(KEY);
 
@@ -103,23 +104,21 @@
     var bar = document.createElement('div');
     bar.id = 'cloudLogin';
     bar.style.cssText = 'position:fixed;top:0;right:0;left:0;z-index:9998;background:#1F1B16;color:#fff;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font:14px system-ui';
-    bar.innerHTML = '<span style="opacity:.8">دخول صاحب المحل عشان التعديلات تنشر على الموقع</span>' +
-      '<input id="cloudEm" type="email" placeholder="الإيميل" autocomplete="username" style="padding:8px 10px;border-radius:8px;border:0;font:14px system-ui;min-width:170px">' +
-      '<input id="cloudPw" type="password" placeholder="كلمة السر" autocomplete="current-password" style="padding:8px 10px;border-radius:8px;border:0;font:14px system-ui;min-width:140px">' +
+    bar.innerHTML = '<span style="opacity:.8">اكتب كلمة السر عشان التعديلات تنشر على الموقع</span>' +
+      '<input id="cloudPw" type="password" placeholder="كلمة السر" autocomplete="current-password" style="padding:8px 10px;border-radius:8px;border:0;font:14px system-ui;min-width:160px">' +
       '<button id="cloudGo" type="button" style="padding:8px 16px;border-radius:8px;border:0;background:#C08A5A;color:#fff;font:700 14px system-ui;cursor:pointer">دخول</button>' +
       '<span id="cloudErr" style="color:#FFB4A8"></span>';
     document.body.insertBefore(bar, document.body.firstChild);
     document.body.style.paddingTop = '56px';
     document.getElementById('cloudGo').onclick = function () {
-      var em = document.getElementById('cloudEm').value.trim();
       var pw = document.getElementById('cloudPw').value;
       document.getElementById('cloudErr').textContent = '';
       fetch(SUPA + '/auth/v1/token?grant_type=password', {
         method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: em, password: pw })
+        body: JSON.stringify({ email: OWNER_EMAIL, password: pw })
       }).then(function (r) {
         return r.json().then(function (j) {
-          if (!r.ok) throw new Error('الإيميل أو كلمة السر غلط');
+          if (!r.ok) throw new Error('كلمة السر غلط');
           setSess(j);
           bar.remove();
           document.body.style.paddingTop = '';

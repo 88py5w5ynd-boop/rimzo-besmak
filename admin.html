@@ -2,162 +2,126 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>لوحة إدارة المحل — باسمك</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#FBF6EE">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=15">
-<link rel="stylesheet" href="assets/css/admin.css?v=15">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14100C">
+<title>لوحة الإدارة — بسمك</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110E'/%3E%3Cpath d='M9 22V10h4l3 6 3-6h4v12h-3.2v-7l-2.6 5h-2.4l-2.6-5v7z' fill='%23F6F2EA'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#F7F1E7;color:#14100C;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+.top{background:#14100C;color:#FFFBF3;padding:14px 0 0;position:sticky;top:0;z-index:40}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px}
+.top-row b{font-size:1rem}
+.icon{background:none;border:1px solid #4a453d;color:#FFFBF3;border-radius:10px;width:36px;height:36px;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;background:#241C14;color:#C9BBA6;border:0;border-radius:999px;padding:8px 14px;font-size:.86rem;font-weight:700;cursor:pointer;font-family:inherit}
+.tabs button.on{background:#FFFBF3;color:#14100C}
+main{padding:18px 0 90px}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{background:#fff;border:1px solid #E2DCCF;border-radius:20px;padding:26px 22px;max-width:380px;width:100%;box-shadow:0 10px 40px rgba(20,17,14,.08)}
+.gate-mark{width:46px;height:46px;border-radius:14px;background:#14100C;color:#FFFBF3;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;margin-bottom:14px}
+.gate-card h1{margin:0 0 4px;font-size:1.35rem}
+.gate-card .sub{margin:0 0 18px;color:#6b6459;font-size:.9rem}
+label{display:block;font-size:.82rem;font-weight:700;color:#4a453d;margin:12px 0 6px}
+input[type=text],input[type=password],input[type=number],input[type=search],textarea,select{width:100%;padding:11px 12px;border:1px solid #D9D3C6;border-radius:12px;background:#fff;font:inherit;font-size:.95rem;color:#14100C}
+textarea{resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #14100C;outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#14100C;color:#FFFBF3;border:1px solid #14100C;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;text-decoration:none}
+.btn--block{width:100%}
+.btn--sm{padding:7px 12px;font-size:.82rem;border-radius:10px}
+.btn--ghost{background:transparent;color:#14100C}
+.btn--danger{background:#B23A2E;border-color:#B23A2E;color:#fff}
+.btn[disabled]{opacity:.5}
+.err{color:#B23A2E;font-size:.85rem;min-height:1.3em;margin:8px 0 0}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.muted{color:#6b6459;font-size:.85rem}
+.card{background:#fff;border:1px solid #E2DCCF;border-radius:16px;padding:16px;margin-bottom:14px}
+.h3{font-size:1rem;margin:0 0 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.row-item{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fff;border:1px solid #E2DCCF;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.row-main b{display:block;font-size:.95rem}
+.row-meta{color:#6b6459;font-size:.82rem;margin-top:2px}
+.row-acts{display:flex;gap:6px;flex-shrink:0}
+.empty{color:#6b6459;font-size:.9rem;padding:16px;text-align:center;background:#fff;border:1px dashed #D9D3C6;border-radius:14px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;margin-top:14px}
+.chk input{width:20px;height:20px}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(20,17,14,.5);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:700px){.sheet{align-items:center}}
+.sheet-in{background:#F7F1E7;width:100%;max-width:520px;max-height:92vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:700px){.sheet-in{border-radius:20px}}
+.sheet-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #E2DCCF;background:#fff}
+.sheet-bd{padding:16px;overflow-y:auto}
+.sheet-ft{padding:12px 16px;border-top:1px solid #E2DCCF;background:#fff}
+.imgRow{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.imgRow img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid #E2DCCF}
+.imgActs{flex:1 1 180px;display:flex;flex-direction:column;gap:8px}
+.imgcard{background:#fff;border:1px solid #E2DCCF;border-radius:14px;overflow:hidden;margin-bottom:12px}
+.imgcard img{width:100%;height:150px;object-fit:cover;display:block}
+.imgcard-b{display:flex;gap:8px;align-items:center;padding:10px;flex-wrap:wrap}
+.imgcard-b input{flex:1 1 140px}
+.savebar{position:sticky;bottom:0;padding:10px 0;background:linear-gradient(to top,#F7F1E7 60%,rgba(244,241,234,0))}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,140%);background:#14100C;color:#FFFBF3;padding:10px 18px;border-radius:999px;font-size:.86rem;font-weight:700;z-index:80;transition:transform .25s}
+.toast.on{transform:translate(-50%,0)}
+.toast.bad{background:#B23A2E}
+.pub{position:fixed;top:12px;left:50%;transform:translate(-50%,-160%);background:#C9963F;color:#fff;padding:8px 16px;border-radius:999px;font-size:.82rem;font-weight:700;z-index:90;transition:transform .25s}
+.pub.on{transform:translate(-50%,0)}
+.pub.bad{background:#B23A2E}
+[hidden]{display:none !important}
+</style>
 </head>
 <body>
 
-<div class="adm-top">
-  <div class="wrap">
-    <b data-shop-name>باسمك</b><span class="tag">لوحة الإدارة</span>
-    <span class="sp"></span>
-    <a href="index.html">الموقع</a>
-  </div>
-</div>
-
-<main class="adm">
-  <div class="wrap">
-
-    <div class="gate" id="gate">
-      <h1 class="display">دخول صاحب المحل</h1>
-      <p>اكتب كلمة سر اللوحة عشان تعدّل الموقع.</p>
-      <form id="gate-form">
-        <input id="gate-pass" type="password" placeholder="الباسورد" autocomplete="current-password" required>
-        <button class="btn btn-primary" type="submit">دخول</button>
-      </form>
-      <p class="hint" id="gate-err" style="color:#b02a2a;display:none">الباسورد غلط، جرّب تاني.</p>
-    </div>
-
-    <div id="app" style="display:none">
-      <div class="tabs" role="tablist">
-        <button role="tab" data-tab="products" aria-selected="true">المنتجات</button>
-        <button role="tab" data-tab="cats" aria-selected="false">الأقسام</button>
-        <button role="tab" data-tab="offers" aria-selected="false">العروض</button>
-        <button role="tab" data-tab="settings" aria-selected="false">الإعدادات</button>
-        <button role="tab" data-tab="backup" aria-selected="false">نسخ احتياطي</button>
-      </div>
-
-      <div class="warn">التعديلات بتتحفظ في المتصفح ده بس (localStorage). لو فتحت الموقع من جهاز أو متصفح تاني هتشوف البيانات الأصلية — استخدم «تصدير» في تبويب النسخ الاحتياطي عشان تنقل الشغل.</div>
-
-      <section class="pane on" id="pane-products">
-        <div class="bar">
-          <div><h2>المنتجات</h2><span class="sub" id="prod-count"></span></div>
-          <button class="btn btn-primary btn-sm" id="add-prod">+ منتج جديد</button>
-        </div>
-        <div id="prod-list" class="list"></div>
-      </section>
-
-      <section class="pane" id="pane-cats">
-        <div class="bar"><div><h2>الأقسام</h2><span class="sub">الترتيب هنا هو ترتيب ظهورها في الموقع</span></div></div>
-        <form class="card-box" id="cat-form">
-          <div class="field"><label for="cat-name">اسم القسم الجديد</label><input id="cat-name" placeholder="مثلاً: ميداليات وسلاسل" required></div>
-          <button class="btn btn-primary btn-sm" type="submit">إضافة قسم</button>
-        </form>
-        <div id="cat-list" class="list"></div>
-      </section>
-
-      <section class="pane" id="pane-offers">
-        <div class="bar"><div><h2>العروض</h2><span class="sub">خصم منتج، خصم قسم، أو اشتري 2 والتالت هدية</span></div></div>
-        <form class="card-box" id="offer-form">
-          <div class="grid2">
-            <div class="field"><label for="o-type">نوع العرض</label>
-              <select id="o-type">
-                <option value="product">خصم على منتج</option>
-                <option value="category">خصم على قسم</option>
-                <option value="bogo">اشتري 2 والتالت هدية</option>
-              </select>
-            </div>
-            <div class="field"><label for="o-target">على إيه</label><select id="o-target"></select></div>
-          </div>
-          <div class="field" id="o-percent-wrap"><label for="o-percent">نسبة الخصم %</label><input id="o-percent" type="number" min="1" max="90" value="10"></div>
-          <div class="field"><label for="o-title">اسم العرض (بيظهر للزوار)</label><input id="o-title" placeholder="مثلاً: خصم 15% على البراويز"></div>
-          <button class="btn btn-primary btn-sm" type="submit">إضافة العرض</button>
-        </form>
-        <div id="offer-list" class="list"></div>
-      </section>
-
-      <section class="pane" id="pane-settings">
-        <div class="bar"><div><h2>الإعدادات</h2><span class="sub">بيانات المحل اللي بتظهر في الموقع</span></div></div>
-        <form class="card-box" id="set-form">
-          <div class="grid2">
-            <div class="field"><label for="s-name">اسم المحل</label><input id="s-name" required></div>
-            <div class="field"><label for="s-tagline">السطر تحت الاسم</label><input id="s-tagline"></div>
-            <div class="field"><label for="s-phone">رقم الموبايل (كما يظهر)</label><input id="s-phone" placeholder="0100 0000 0000"></div>
-            <div class="field"><label for="s-wa">رقم الواتساب بالكود الدولي</label><input id="s-wa" placeholder="201000000000"><span class="hint">مثال: 2010xxxxxxxx بدون + أو مسافات</span></div>
-          </div>
-          <div class="field"><label for="s-addr">العنوان</label><input id="s-addr"></div>
-          <div class="field"><label for="s-hours">المواعيد (سطر لكل يوم)</label><textarea id="s-hours" rows="3"></textarea></div>
-          <div class="field"><label for="s-deliv">التوصيل</label><input id="s-deliv"></div>
-          <div class="grid2">
-            <div class="field"><label for="s-curr">العملة</label><input id="s-curr" placeholder="ج.م"></div>
-            <div class="field"><label for="s-pass">باسورد اللوحة</label><input id="s-pass" type="text" autocomplete="off"><span class="hint">غيّره لأي كلمة انت فاكرها</span></div>
-          </div>
-          <button class="btn btn-primary" type="submit">حفظ الإعدادات</button>
-        </form>
-      </section>
-
-      <section class="pane" id="pane-backup">
-        <div class="bar"><div><h2>نسخ احتياطي</h2><span class="sub">نقل الشغل بين الأجهزة</span></div></div>
-        <div class="card-box">
-          <p style="font-size:13.5px;color:var(--soft);margin-bottom:12px">«تصدير» بينزّل ملف JSON فيه كل حاجة (منتجات، أقسام، عروض، إعدادات، صور). «استيراد» بيرجع الملف ده على أي جهاز.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-primary btn-sm" id="btn-export">تصدير JSON</button>
-            <label class="btn btn-ghost btn-sm" style="cursor:pointer">استيراد JSON<input type="file" id="file-import" accept="application/json,.json" hidden></label>
-            <button class="btn btn-danger btn-sm" id="btn-reset">رجوع للبيانات الأصلية</button>
-          </div>
-        </div>
-        <div class="card-box">
-          <h3 style="font-size:15px;margin-bottom:8px">ملخص</h3>
-          <table class="tbl" id="summary"></table>
-        </div>
-      </section>
-    </div>
-  </div>
-</main>
-
-<div class="modal" id="modal">
-  <div class="modal-in">
-    <h2 id="modal-title">منتج</h2>
-    <form id="prod-form">
-      <div class="field"><label for="p-name">اسم المنتج</label><input id="p-name" required></div>
-      <div class="field"><label for="p-desc">الوصف</label><textarea id="p-desc" rows="3"></textarea></div>
-      <div class="grid2">
-        <div class="field"><label for="p-price">السعر</label><input id="p-price" type="number" min="0" step="1" required></div>
-        <div class="field"><label for="p-cat">القسم</label><select id="p-cat"></select></div>
-      </div>
-      <div class="field">
-        <label for="p-img">الصورة</label>
-        <div class="imgpick">
-          <div class="pv"><img id="p-preview" alt=""></div>
-          <div style="flex:1">
-            <input id="p-img" type="file" accept="image/*" style="font-size:13px">
-            <div class="hint" id="p-img-hint">بتتصغّر تلقائي وتتحفظ مع البيانات.</div>
-          </div>
-        </div>
-      </div>
-      <div class="grid2">
-        <div class="field"><label for="p-order">الترتيب داخل القسم</label><input id="p-order" type="number" min="1" step="1"></div>
-        <div class="field"><label for="p-feat">مختار في الرئيسية؟</label><select id="p-feat"><option value="no">لأ</option><option value="yes">أيوه</option></select></div>
-      </div>
-      <div class="field"><label for="p-active">ظاهر في المتجر؟</label><select id="p-active"><option value="yes">أيوه</option><option value="no">مخفي</option></select></div>
-      <div class="foot">
-        <button type="button" class="btn btn-ghost btn-sm" id="modal-cancel">إلغاء</button>
-        <button type="submit" class="btn btn-primary btn-sm">حفظ المنتج</button>
-      </div>
+<section class="gate" id="gate" hidden>
+  <div class="gate-card">
+    <div class="gate-mark">ب</div>
+    <h1>لوحة الإدارة</h1>
+    <p class="sub">اكتب كلمة السر عشان تعدّل كل حاجة في الموقع.</p>
+    <form id="gateForm" novalidate>
+      <label for="pw">كلمة السر</label>
+      <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
+      <p class="err" id="gateErr"></p>
+      <button class="btn btn--block" type="submit" id="gateBtn">دخول</button>
     </form>
+    <p class="muted" style="margin-top:14px"><a href="index.html">رجوع للموقع</a></p>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <div class="top">
+    <div class="wrap">
+      <div class="top-row">
+        <b>بسمك · الإدارة</b>
+        <div style="display:flex;gap:8px">
+          <a class="icon" href="index.html" target="_blank" rel="noopener" title="افتح الموقع">↗</a>
+          <button class="icon" id="logout" type="button" title="خروج">⎋</button>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs"></nav>
+    </div>
+  </div>
+  <main><div class="wrap" id="view"></div></main>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-in">
+    <div class="sheet-hd"><b id="fTitle">تعديل</b><button class="icon" id="fCancel" type="button">✕</button></div>
+    <div class="sheet-bd" id="fBody"></div>
+    <div class="sheet-ft"><button class="btn btn--block" id="fSave" type="button">حفظ</button></div>
   </div>
 </div>
 
-<script src="assets/js/data.js?v=16"></script>
-<script src="assets/js/cloud.js?v=4"></script>
-<script src="assets/js/store.js?v=15"></script>
-<script src="assets/js/ui.js?v=16"></script>
-<script src="assets/js/admin.js?v=15"></script>
+<div class="toast" id="toast"></div>
+<div class="pub" id="pub"></div>
+
+<script src="cloud.js?v=3"></script>
+<script src="data.js?v=3"></script>
+<script src="admin.js?v=3"></script>
 </body>
 </html>

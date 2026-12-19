@@ -2,115 +2,84 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>المتجر — باسمك | هدايا بالاسم في المنصورة</title>
-<meta name="description" content="كل منتجات باسمك: مجات، براويز، لوحات خشب وهدايا صغيرة بالاسم. فلتر بالأقسام واختار الهدية المناسبة.">
-<meta name="theme-color" content="#FBF6EE">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=15">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-t="t.shop.1">كل الأشكال — بسمك</title>
+<meta name="description" content="كل أشكال الهدايا المحفورة بالاسم: لوحات، إطارات، أكواب، ستانلس وعلب هدايا.">
+<meta name="theme-color" content="#14100C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314100C'/%3E%3Ctext x='16' y='23' font-size='17' text-anchor='middle' fill='%23C9963F' font-family='serif'%3E%D8%A8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="index.html">
-      <span class="brand-mark">ب</span>
-      <span class="brand-name"><b data-shop-name>باسمك</b><span data-tagline>هدايا بالاسم — المنصورة</span></span>
-    </a>
-    <nav class="nav" aria-label="التنقل">
-      <a href="index.html">الرئيسية</a>
-      <a href="shop.html">المتجر</a>
-      <a href="about.html">عن المحل</a>
-      <a href="contact.html">تواصل</a>
-    </nav>
-    <a class="btn btn-wa btn-sm top-wa" data-wa="السلام عليكم، عايز أستفسر عن هدايا بالاسم">اطلب على واتساب</a>
-    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
+<div class="tbar">
+  <div class="wrap tbar-in">
+    <span data-t="t.tbar.1">تسليم ٤٨ ساعة · تغليف هدية مجانًا</span>
+    <a href="tel:+201023456789" dir="ltr" data-f="phone">0102 345 6789</a>
   </div>
-  <div class="drawer">
-    <nav aria-label="التنقل للموبايل">
-      <a href="index.html">الرئيسية</a>
-      <a href="shop.html">المتجر</a>
-      <a href="about.html">عن المحل</a>
-      <a href="contact.html">تواصل</a>
-      <a class="btn btn-wa" data-wa="السلام عليكم، عايز أستفسر عن هدايا بالاسم">اطلب على واتساب</a>
+</div>
+
+<header class="hdr" data-hdr>
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html"><span class="mark">ب</span><span class="bname" data-brand>بسمك</span></a>
+    <nav class="nav" data-nav>
+      <a href="index.html#shapes" data-t="t.nav.1">الأشكال</a>
+      <a href="index.html#craft" data-t="t.nav.2">الحفر</a>
+      <a href="index.html#how" data-t="t.nav.3">إزاي بتطلب</a>
+      <a href="index.html#faq" data-t="t.nav.4">أسئلة</a>
+      <a href="index.html#contact" data-t="t.nav.5">تواصل</a>
+      <a class="nav-shop" href="shop.html" data-t="t.nav.6">كل الأشكال</a>
     </nav>
+    <div class="hdr-act">
+      <a class="btn btn-line btn-sm" href="index.html#contact" data-t="t.hdr.1">اطلب دلوقتي</a>
+      <button class="burger" type="button" data-nav-toggle aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
   </div>
 </header>
 
 <main>
-  <section class="page-head">
-    <div class="wrap">
-      <div class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><span>المتجر</span></div>
-      <h1 class="display">المتجر</h1>
-      <p class="section-sub">كل حاجة بنحفر عليها اسمك في مكان واحد. اختار القسم أو رتّب بالسعر، وبعدين افتح المنتج عشان تكتب الاسم وتبعت الطلب.</p>
-    </div>
-  </section>
+<section class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow reveal"><a href="index.html" data-t="t.nav.1">الأشكال</a></p>
+    <h1 class="reveal" data-d="1" data-t="t.shop.1">كل الأشكال</h1>
+    <p class="lede reveal" data-d="2" data-t="t.shop.2">١٠ أشكال جاهزة للحفر بالاسم. اللي مش موجود، بنعمله بالطلب.</p>
+  </div>
+</section>
 
-  <section style="padding-bottom:20px">
-    <div class="wrap">
-      <div class="filters" id="filters" role="group" aria-label="فلتر الأقسام"></div>
-      <div class="shop-tools">
-        <span class="count" id="count">—</span>
-        <select class="select" id="sort" aria-label="ترتيب المنتجات">
-          <option value="default">الترتيب الافتراضي</option>
-          <option value="low">الأرخص الأول</option>
-          <option value="high">الأغلى الأول</option>
-        </select>
-      </div>
-      <div class="grid-p" id="grid"></div>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="filters reveal" data-filters></div>
+    <div class="grid" data-grid></div>
+    <div class="ship-note reveal">
+      <b data-t="t.shop.4">التوصيل والدفع</b>
+      <p data-t="t.shop.3">التوصيل بيتحسب في السلة حسب المحافظة. الدفع عند الاستلام.</p>
     </div>
-  </section>
-
-  <section style="padding:10px 0 30px">
-    <div class="wrap">
-      <div class="cta">
-        <div>
-          <h2 class="display">مش لاقي اللي في دماغك؟</h2>
-          <p>ابعتلنا الاسم والمناسبة وإحنا نجهزلك فكرة تناسبها.</p>
-        </div>
-        <a class="btn" data-wa="السلام عليكم، محتاج فكرة هدية بالاسم — ممكن مساعدة؟">كلّمنا على واتساب</a>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <b data-shop-name>باسمك</b>
-        <p>حفر أسماء على المجات والبراويز والخشب، شغل بإيدينا في المنصورة.</p>
-      </div>
-      <div class="foot-col">
-        <h3>الصفحات</h3>
-        <a href="index.html">الرئيسية</a>
-        <a href="shop.html">المتجر</a>
-        <a href="about.html">عن المحل</a>
-        <a href="contact.html">تواصل</a>
-      </div>
-      <div class="foot-col">
-        <h3>تواصل</h3>
-        <a data-tel><span data-phone>0100 0000 0000</span></a>
-        <a data-wa="السلام عليكم، عايز أستفسر عن هدايا بالاسم">واتساب</a>
-        <span>المنصورة، الدقهلية</span>
-      </div>
-      <div class="foot-col">
-      </div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="brand"><span class="mark">ب</span><span class="bname" data-brand>بسمك</span></div>
+      <p data-t="t.foot.1">هدايا محفورة بالاسم — الإسكندرية، وتسليم لكل مصر.</p>
     </div>
-    <div class="foot-bottom">
-      <span>© <span data-year></span> باسمك — كل الحقوق محفوظة.</span>
-      <span class="foot-line">شارع الجمهورية، المنصورة · السبت للخميس من 10 الصبح لـ 10 بالليل، والجمعة من 2 العصر</span>
-      <span class="credit">تصميم وتطوير · رمزو</span>
+    <div class="foot-links">
+      <a href="index.html" data-t="t.nav.1">الأشكال</a>
+      <a href="index.html#faq" data-t="t.nav.4">أسئلة</a>
+      <a href="index.html#contact" data-t="t.nav.5">تواصل</a>
+      <a href="admin.html" data-t="t.foot.2">لوحة الإدارة</a>
+    </div>
+    <div class="foot-meta">
+      <a href="tel:+201023456789" dir="ltr" data-f="phone">0102 345 6789</a>
+      <span data-t="t.foot.3">© 2026 بسمك</span>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=16"></script>
-<script src="assets/js/cloud.js?v=4"></script>
-<script src="assets/js/store.js?v=15"></script>
-<script src="assets/js/ui.js?v=16"></script>
-<script src="assets/js/shop.js?v=15"></script>
-<script src="assets/js/cart.js?v=15"></script>
+<script src="cloud.js?v=1"></script>
+<script src="data.js?v=1"></script>
+<script src="site.js?v=1"></script>
 </body>
 </html>

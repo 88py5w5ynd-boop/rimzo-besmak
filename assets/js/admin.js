@@ -16,7 +16,7 @@
   $("gate-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var v = $("gate-pass").value;
-    if (v === state.settings.adminPassword) {
+    if (window.CLOUD && window.CLOUD.has()) {
       sessionStorage.setItem("besmak_admin", "1");
       $("gate-err").style.display = "none";
       showApp();

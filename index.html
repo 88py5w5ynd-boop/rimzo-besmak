@@ -1,245 +1,373 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>باسمك — هدايا بالاسم في المنصورة | حفر أسماء على مجات وبراويز</title>
-<meta name="description" content="باسمك: محل هدايا مخصصة في المنصورة. بنحفر الاسم على المجات والبراويز واللوحات الخشبية بالليزر. شوف اسمك بيتحفر قدامك، والطلب رسالة واتساب.">
-<meta name="theme-color" content="#FBF6EE">
-<meta property="og:title" content="باسمك — هدايا بالاسم في المنصورة">
-<meta property="og:description" content="مجات وبراويز ولوحات خشب محفور عليها اسمك. شغل بإيدينا في المنصورة.">
-<meta property="og:type" content="website">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=15">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>باسمك — هدايا بالاسم في المنصورة | حفر ليزر على مجات وبراويز</title>
+<meta name="description" content="باسمك: حفر أسماء بالليزر على مجات وبراويز ولوحات خشب في المنصورة. اكتب الاسم وشوفه على المج، توصيل نفس اليوم للطلبات قبل ٢ الظهر.">
+<link rel="icon" href="assets/img/favicon.svg">
+<style>
+@font-face{font-family:'Plex';src:url('assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Plex';src:url('assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Plex';src:url('assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{
+  --green:#12352c; --green-2:#1b4a3d; --kraft:#e4d3b6; --paper:#f7f2e8; --white:#fffdf9;
+  --brass:#c8963e; --ink:#17251f; --muted:#5f7168; --line:rgba(18,53,44,.16);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Plex',system-ui,sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.tag{display:inline-block;background:var(--green);color:#f7f2e8;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:4px;letter-spacing:.04em}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(247,242,232,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;color:var(--green)}
+.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--green);color:var(--kraft);font-style:normal;font-weight:700}
+.nav{margin-inline-start:auto;display:flex;gap:20px;font-size:15px;font-weight:600}
+.nav a{padding-block:6px;border-bottom:2px solid transparent}
+.nav a:hover,.nav a.on{border-color:var(--brass)}
+.cta{background:var(--brass);color:#1b1205;padding:11px 18px;border-radius:6px;font-size:14px;font-weight:700;border:0;font-family:inherit;cursor:pointer}
+.cta:hover{background:#b2822f}
+@media(max-width:860px){.nav{display:none}}
+
+/* hero */
+.hero{padding-block:clamp(28px,5vw,56px) clamp(36px,6vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,48px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(30px,5.6vw,54px);color:var(--green);margin-top:14px}
+.hero h1 b{color:var(--brass)}
+.hero p{color:var(--muted);font-size:clamp(15px,2.4vw,18px);max-width:44ch;margin:16px 0 24px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:6px;font-weight:700;font-size:16px;border:2px solid var(--green);cursor:pointer;font-family:inherit}
+.btn--solid{background:var(--green);color:#fff}
+.btn--solid:hover{background:var(--green-2)}
+.btn--ghost{background:transparent;color:var(--green)}
+.btn--ghost:hover{background:rgba(18,53,44,.07)}
+.hero-shot{position:relative}
+.hero-shot img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.hero-shot .stamp{position:absolute;bottom:16px;inset-inline-start:16px;background:var(--white);border-radius:6px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--green);box-shadow:0 10px 24px -16px rgba(0,0,0,.5)}
+
+/* strip */
+.strip{background:var(--green);color:#e9e0cd}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;padding-block:16px;font-size:14.5px;font-weight:600}
+.strip span{display:flex;align-items:center;gap:9px}
+.strip span::before{content:"";width:6px;height:6px;background:var(--brass);display:block}
+
+/* preview */
+.prev{padding-block:clamp(44px,7vw,84px);background:var(--white);border-block:1px solid var(--line)}
+.prev .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:center}
+@media(max-width:900px){.prev .wrap{grid-template-columns:1fr}}
+.prev h2{font-size:clamp(24px,4.4vw,38px);color:var(--green);margin-top:12px}
+.prev p{color:var(--muted);margin:12px 0 0;max-width:44ch}
+.prevfield{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.prevfield input{flex:1;min-width:200px;font-family:inherit;font-size:16px;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.prevfield input:focus{outline:2px solid var(--brass);outline-offset:1px}
+.mugbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;place-items:center}
+.mugbox svg{width:100%;max-width:380px;height:auto}
+.mugname{font-family:'Plex';font-weight:700;fill:#20302a}
+.mughint{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+
+/* products */
+section{padding-block:clamp(48px,7vw,84px)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:30px}
+.head h2{font-size:clamp(24px,4.4vw,38px);color:var(--green)}
+.head p{margin:8px 0 0;color:var(--muted);max-width:48ch;font-size:15.5px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+.prod{background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.prod figure{margin:0;aspect-ratio:1/1;overflow:hidden;background:var(--kraft)}
+.prod figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.prod:hover figure img{transform:scale(1.04)}
+.prod .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod h3{font-size:18px;color:var(--green)}
+.prod .spec{font-size:14px;color:var(--muted)}
+.prod .foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.prod .price{font-weight:700;color:var(--green)}
+.prod .ask{background:var(--kraft);color:var(--green);border:0;border-radius:6px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.prod .ask:hover{background:#d8c39f}
+
+/* steps */
+.steps{background:var(--green);color:#efe7d6}
+.steps h2{color:#fff}
+.steps .head p{color:#c2d2c9}
+.stepgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.stepgrid{grid-template-columns:1fr}}
+.step{border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:22px}
+.step b{display:block;font-size:13px;letter-spacing:.16em;color:var(--brass);margin-bottom:10px}
+.step h3{font-size:18px;color:#fff;margin-bottom:6px}
+.step p{margin:0;color:#c8d6ce;font-size:15px}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+@media(max-width:760px){.work{grid-template-columns:1fr}}
+.work figure{margin:0;border-radius:10px;overflow:hidden;aspect-ratio:3/2}
+.work img{width:100%;height:100%;object-fit:cover}
+
+/* order */
+.order .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,56px);align-items:start}
+@media(max-width:900px){.order .wrap{grid-template-columns:1fr}}
+.order h2{font-size:clamp(24px,4.4vw,38px);color:var(--green)}
+.order p{color:var(--muted)}
+form{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,30px)}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:14px;font-weight:600;color:var(--green)}
+.field input,.field select,.field textarea{font-family:inherit;font-size:16px;padding:13px;border:1px solid var(--line);border-radius:6px;background:var(--paper);width:100%;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--brass);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:540px){.two{grid-template-columns:1fr}}
+form button{width:100%;padding:15px;border:0;border-radius:6px;background:var(--green);color:#fff;font-family:inherit;font-weight:700;font-size:16.5px;cursor:pointer;margin-top:6px}
+form button:hover{background:var(--green-2)}
+.done{display:none;text-align:center;padding:22px 6px}
+.done.on{display:block}
+.done b{display:block;font-size:20px;color:var(--green);margin-bottom:8px}
+.done p{color:var(--muted);margin:0;font-size:15px}
+
+/* footer */
+footer{background:var(--green);color:#bccbc3;padding-block:36px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer b{color:#fff;font-size:18px}
+.demo{color:#8fa79c;font-size:12.5px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+@media print{.reveal{opacity:1!important;transform:none!important}}
+</style>
 </head>
 <body>
 
-<div class="announce">توصيل نفس اليوم داخل المنصورة للطلبات قبل <b>2 الظهر</b> · تغليف هدية وكارت إهداء <b>مجانًا</b></div>
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="index.html">
-      <span class="brand-mark">ب</span>
-      <span class="brand-name"><b data-shop-name>باسمك</b><span data-tagline>هدايا بالاسم — المنصورة</span></span>
-    </a>
-    <nav class="nav" aria-label="التنقل">
-      <a href="index.html">الرئيسية</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i>ب</i> باسمك</a>
+    <nav class="nav">
+      <a class="on" href="index.html">الرئيسية</a>
       <a href="shop.html">المتجر</a>
       <a href="about.html">عن المحل</a>
       <a href="contact.html">تواصل</a>
     </nav>
-    <a class="btn btn-wa btn-sm top-wa" data-wa="السلام عليكم، عايز أستفسر عن هدايا بالاسم">اطلب على واتساب</a>
-    <button class="burger" aria-label="القائمة" aria-expanded="false"><span></span></button>
-  </div>
-  <div class="drawer">
-    <nav aria-label="التنقل للموبايل">
-      <a href="index.html">الرئيسية</a>
-      <a href="shop.html">المتجر</a>
-      <a href="about.html">عن المحل</a>
-      <a href="contact.html">تواصل</a>
-      <a class="btn btn-wa" data-wa="السلام عليكم، عايز أستفسر عن هدايا بالاسم">اطلب على واتساب</a>
-    </nav>
+    <a class="cta" href="#order">اطلب اسمك</a>
   </div>
 </header>
 
 <main>
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="hero-eyebrow">حفر ليزر · وسط المنصورة</span>
-        <h1 class="display">حفر أسماء<br>على مجات وبراويز ولوحات</h1>
-        <p class="hero-lede">بنحفر بالليزر على مجات وبراويز ولوحات خشب في المنصورة. اكتب الاسم تحت وشوفه على المنتج، وبعدها ابعت الطلب على واتساب.</p>
+    <div class="wrap">
+      <div class="reveal">
+        <span class="tag">حفر ليزر · وسط المنصورة</span>
+        <h1>اسمك بيتحفر <b>ويفضل معاك</b> سنين.</h1>
+        <p>بنحفر بالليزر على مجات وبراويز ولوحات خشب في المنصورة. اكتب الاسم تحت، شوفه على المج، وبعدها ابعت الطلب على واتساب.</p>
+        <div class="hero-actions">
+          <a class="btn btn--solid" href="#preview">اكتب الاسم وشوفه</a>
+          <a class="btn btn--ghost" href="shop.html">شوف المتجر</a>
+        </div>
+      </div>
+      <div class="hero-shot reveal">
+        <img src="assets/img/bm-hero.webp" alt="مج سيراميك أبيض محفور عليه زخرفة بالليزر" width="1600" height="2000" fetchpriority="high">
+        <span class="stamp">حفر ليزر · تسليم ٢٤–٤٨ ساعة</span>
+      </div>
+    </div>
+  </section>
 
-        <form class="namebox" id="engrave-form" autocomplete="off">
-          <label for="engrave-input">اكتب الاسم اللي عايز تحفره</label>
-          <div class="namebox-row">
-            <input id="engrave-input" name="name" type="text" maxlength="20" placeholder="مثلاً: أحمد" aria-label="الاسم المطلوب حفره">
-            <button class="btn btn-primary" type="submit">شوفه</button>
+  <div class="strip">
+    <div class="wrap">
+      <span>توصيل نفس اليوم داخل المنصورة قبل ٢ الظهر</span>
+      <span>تغليف هدية وكارت إهداء مجانًا</span>
+      <span>الدفع عند الاستلام</span>
+    </div>
+  </div>
+
+  <section class="prev" id="preview">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="tag">معاينة قبل الحفر</span>
+        <h2>اكتب الاسم، وشوفه على المج.</h2>
+        <p>المعاينة دي بالخط اللي بنحفر بيه. الاسم الطويل بيتصغّر تلقائي عشان يبان زي ما هيطلع على الخامة.</p>
+        <div class="prevfield">
+          <input id="nameInput" type="text" maxlength="18" placeholder="اكتب الاسم هنا" aria-label="الاسم اللي عايز تحفره">
+          <button class="btn btn--solid" id="nameGo" type="button">احفره</button>
+        </div>
+        <p class="mughint" style="text-align:start">بالعربي أو الإنجليزي — الحفر بياخد ٢٤ لـ ٤٨ ساعة بعد تأكيد الشكل.</p>
+      </div>
+      <div class="reveal">
+        <div class="mugbox">
+          <svg viewBox="0 0 360 300" role="img" aria-label="معاينة الاسم على مج">
+            <defs>
+              <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f2ece1"/><stop offset="1" stop-color="#d9cdb8"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="176" cy="268" rx="118" ry="14" fill="#000" opacity=".07"/>
+            <path d="M236 92h20c24 0 40 17 40 40s-16 40-40 40h-20" fill="none" stroke="#cfc3ad" stroke-width="16" stroke-linecap="round"/>
+            <path d="M52 66h184v150a40 40 0 0 1-40 40H92a40 40 0 0 1-40-40z" fill="url(#mg)" stroke="#cfc3ad" stroke-width="2"/>
+            <ellipse cx="144" cy="66" rx="92" ry="15" fill="#fbf7ef" stroke="#cfc3ad" stroke-width="2"/>
+            <text id="mugName" class="mugname" x="144" y="170" text-anchor="middle" font-size="40">اسمك</text>
+            <text x="144" y="200" text-anchor="middle" font-size="11" fill="#8d9a93" letter-spacing="3">LASER ENGRAVED</text>
+          </svg>
+        </div>
+        <p class="mughint">دي معاينة تقريبية على الشاشة، والشكل النهائي بنبعتلك صورة له على واتساب قبل الحفر.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <span class="tag">الأقسام</span>
+          <h2 style="margin-top:12px">بنحفر على إيه؟</h2>
+          <p>أربع حاجات بنشتغل عليها أكتر من غيرها، وكل واحدة فيها مقاسات وأشكال مختلفة. الأسعار على واتساب حسب الاسم والخامة.</p>
+        </div>
+        <a class="btn btn--ghost" href="shop.html">المتجر كله</a>
+      </div>
+      <div class="grid3">
+        <article class="prod reveal">
+          <figure><img src="assets/img/bm-p1.webp" alt="مج سيراميك أبيض بحفر اسم" loading="lazy" width="1200" height="1200"></figure>
+          <div class="body">
+            <h3>مج سيراميك</h3>
+            <span class="spec">٣٣٠ مل · حفر ليزر على السيراميك · بيتغسل في المية</span>
+            <div class="foot"><span class="price">من ٢٢٠ ج.م</span><button class="ask" data-item="مج سيراميك">اطلب</button></div>
           </div>
-        </form>
-
-        <div class="hero-chips">
-          <span class="chip"><b>توصيل المنصورة</b> <bdi dir="ltr">24–48</bdi> ساعة</span>
-          <span class="chip"><b>تغليف هدية</b> مجانًا</span>
-          <span class="chip"><b>الدفع</b> عند الاستلام</span>
-        </div>
-      </div>
-
-      <div class="stage" id="stage">
-        <div class="stage-inner">
-          <div class="stage-top">
-            <div class="seg" role="group" aria-label="اختار الشكل">
-              <button type="button" data-mode="mug" aria-pressed="true">مج</button>
-              <button type="button" data-mode="frame" aria-pressed="false">برواز</button>
-            </div>
-            <span class="stage-hint">اسحب لتدوير</span>
+        </article>
+        <article class="prod reveal">
+          <figure><img src="assets/img/bm-p2.webp" alt="برواز خشب محفور عليه زخرفة" loading="lazy" width="1200" height="1200"></figure>
+          <div class="body">
+            <h3>برواز خشب</h3>
+            <span class="spec">١٥×٢٠ أو ٢٠×٢٥ · خشب موسكي · زجاج</span>
+            <div class="foot"><span class="price">من ٣٥٠ ج.م</span><button class="ask" data-item="برواز خشب">اطلب</button></div>
           </div>
-          <div class="stage-fallback">
-            <div>
-              <svg viewBox="0 0 300 300" aria-hidden="true">
-                <rect x="40" y="90" width="170" height="150" rx="26" fill="#FBF6EE" stroke="#B8573A" stroke-width="5"/>
-                <path d="M210 130 q52 6 50 45 q-2 40 -50 44" fill="none" stroke="#B8573A" stroke-width="5"/>
-                <text x="125" y="180" text-anchor="middle" font-family="serif" font-size="34" fill="#6A4A33" id="fb-name">اسمك</text>
-              </svg>
-              <p class="muted" style="font-size:13px">المعاينة ثلاثية الأبعاد مش شغالة على المتصفح ده، بس الاسم هيتحفر زي ما هو.</p>
-            </div>
+        </article>
+        <article class="prod reveal">
+          <figure><img src="assets/img/bm-p3.webp" alt="ميدالية ستانلس محفورة على ميدالية مفاتيح" loading="lazy" width="1200" height="1200"></figure>
+          <div class="body">
+            <h3>ميدالية مفاتيح</h3>
+            <span class="spec">ستانلس ستيل · الاسم على الوشين · علبة صغيرة</span>
+            <div class="foot"><span class="price">من ١٥٠ ج.م</span><button class="ask" data-item="ميدالية مفاتيح">اطلب</button></div>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="steps">
     <div class="wrap">
-      <div class="label">01 / الأقسام</div>
-      <div class="section-head">
+      <div class="head reveal">
         <div>
-          <h2 class="display">بنحفر على إيه؟</h2>
-          <p class="section-sub">أربع حاجات بنشتغل عليها أكتر من غيرها، وكل قسم فيه مقاسات وأشكال مختلفة.</p>
-        </div>
-        <a class="more" href="shop.html">المتجر كله</a>
-      </div>
-      <div class="cats" id="cats"></div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="label">02 / مختارين لك</div>
-      <div class="section-head">
-        <div>
-          <h2 class="display">أكتر حاجات بتتطلب</h2>
-          <p class="section-sub">لو محتار تبدأ بإيه، دول أحسن اختيارات للهدايا الصغيرة والمناسبات.</p>
-        </div>
-        <a class="more" href="shop.html">شوف الكل</a>
-      </div>
-      <div class="grid-p" id="featured"></div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="label">03 / العروض</div>
-      <div class="section-head">
-        <div>
-          <h2 class="display">عروض شغالة دلوقتي</h2>
-          <p class="section-sub">بتتطبق تلقائي على السعر في صفحة المنتج.</p>
+          <span class="tag" style="background:var(--brass);color:#1b1205">إزاي بنشتغل</span>
+          <h2 style="margin-top:12px">من الاسم للهدية في يومين.</h2>
+          <p>مفيش حفر قبل ما تشوف الشكل وتوافق عليه.</p>
         </div>
       </div>
-      <div class="offers" id="offers"></div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="label">04 / الخطوات</div>
-      <div class="section-head">
-        <div><h2 class="display">إزاي بنعملها</h2></div>
+      <div class="stepgrid">
+        <div class="step reveal"><b>٠١</b><h3>تختار الحاجة</h3><p>مج، برواز، لوحة خشب، أو ميدالية. كل منتج مكتوب عليه المقاس والخامة.</p></div>
+        <div class="step reveal"><b>٠٢</b><h3>تبعت الاسم</h3><p>بتكتب الاسم والكمية على واتساب، وإحنا بنبعتلك صورة الشكل قبل الحفر.</p></div>
+        <div class="step reveal"><b>٠٣</b><h3>نحفر ونجهز</h3><p>الحفر بياخد من يوم ليومين، وبنجهز التغليف ونسلم في المنصورة أو نشحن.</p></div>
       </div>
-      <div class="steps">
-        <div class="step"><n>١</n><div><h3>تختار الحاجة</h3><p>مج، برواز، لوحة خشب، أو ميدالية. كل منتج مكتوب عليه المقاس والخامة.</p></div></div>
-        <div class="step"><n>٢</n><div><h3>تبعت الاسم على واتساب</h3><p>بتكتب الاسم والكمية، وإحنا بنأكدلك الشكل والسعر قبل ما نبدأ.</p></div></div>
-        <div class="step"><n>٣</n><div><h3>نحفر ونجهز</h3><p>الحفر بالليزر بياخد من يوم ليومين، وبنجهز التغليف ونسلم في المنصورة.</p></div></div>
+      <div class="work">
+        <figure class="reveal"><img src="assets/img/bm-hero.webp" alt="مج محفور على ترابيزة الورشة" loading="lazy" width="1600" height="2000"></figure>
+        <figure class="reveal"><img src="assets/img/bm-work.webp" alt="ماكينة حفر ليزر بتحفر برواز خشب" loading="lazy" width="1600" height="1067"></figure>
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="order" id="order">
     <div class="wrap">
-      <div class="contact-grid">
-        <div class="panel">
-          <h2 class="display">المحل</h2>
-          <div class="kv">
-            <div><small>التوصيل</small><b data-delivery></b></div>
+      <div class="reveal">
+        <span class="tag">الطلب</span>
+        <h2 style="margin-top:12px">عندك اسم في دماغك؟</h2>
+        <p>ابعتلنا الاسم والمناسبة وإحنا نقترح عليك الخامة والشكل والسعر قبل ما نبدأ. الدفع عند الاستلام، والتوصيل جوه المنصورة نفس اليوم للطلبات اللي بتوصل قبل ٢ الظهر.</p>
+        <p style="font-size:14.5px">الشحن لبقية المحافظات بيتم خلال ٣–٥ أيام عمل، وبنبعت رقم تتبع على واتساب.</p>
+      </div>
+      <form id="orderForm" novalidate class="reveal">
+        <div class="field">
+          <label for="f-name">الاسم</label>
+          <input id="f-name" required placeholder="اسمك">
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="f-phone">الموبايل (واتساب)</label>
+            <input id="f-phone" inputmode="tel" required placeholder="01xxxxxxxxx">
+          </div>
+          <div class="field">
+            <label for="f-item">الحاجة</label>
+            <select id="f-item">
+              <option>مج سيراميك — من ٢٢٠ ج.م</option>
+              <option>برواز خشب — من ٣٥٠ ج.م</option>
+              <option>ميدالية مفاتيح — من ١٥٠ ج.م</option>
+              <option>لوحة خشب — من ٤٠٠ ج.م</option>
+              <option>لسه مش قررت</option>
+            </select>
           </div>
         </div>
-        <div class="panel">
-          <h2 class="display">عندك اسم في دماغك؟</h2>
-          <p class="muted" style="font-size:14px;margin-bottom:12px">ابعتلنا الاسم على واتساب وإحنا نقترح عليك الشكل المناسب والمناسبة.</p>
-          <a class="btn btn-wa" data-wa="السلام عليكم، عندي اسم عايز أحفره — ممكن تساعدوني أختار؟">كلّمنا على واتساب</a>
-          <p class="note" style="margin-top:12px">أو اتصل: <b data-phone>0100 0000 0000</b></p>
+        <div class="field">
+          <label for="f-engrave">الاسم اللي هيتحفر</label>
+          <input id="f-engrave" maxlength="18" placeholder="مثال: مريم">
         </div>
-      </div>
-      <div class="cta">
-        <div>
-          <h2 class="display">بنحفر بالليزر في المنصورة</h2>
-          <p>اختار المنتج، اكتب الاسم، وابعت الطلب على واتساب في دقيقة.</p>
+        <div class="field">
+          <label for="f-note">المناسبة أو ملاحظة (اختياري)</label>
+          <textarea id="f-note" rows="3" placeholder="عيد ميلاد، تخرج، أو أي تفاصيل تحبها"></textarea>
         </div>
-        <a class="btn" href="shop.html">ابدأ من المتجر</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="label">05 / المناسبات</div>
-      <div class="section-head">
-        <div><h2 class="display">بتهديها لمين؟</h2></div>
-      </div>
-      <div class="occ" id="occ"></div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="label">هدية في دقيقة</div>
-      <div class="section-head">
-        <div>
-          <h2 class="display">٣ أسئلة وتلاقي الهدية</h2>
-          <p class="section-sub">اختار لمين، والمناسبة، والميزانية، وإحنا نرشّحلك من المتجر.</p>
-        </div>
-      </div>
-      <form class="quiz-form" id="quizForm">
-        <label class="field">لمين؟<select id="qAud" aria-label="لمين الهدية"></select></label>
-        <label class="field">المناسبة؟<select id="qCat" aria-label="المناسبة"></select></label>
-        <label class="field">الميزانية؟<select id="qBud" aria-label="الميزانية"></select></label>
-        <button class="btn btn-primary" type="submit">اقترح عليا</button>
+        <button type="submit">ابعت الطلب</button>
+        <div class="done" id="done" role="status" aria-live="polite"><b>وصلنا طلبك</b><p id="doneText"></p></div>
       </form>
-      <div class="quiz-out" id="quizOut" hidden aria-live="polite"></div>
     </div>
   </section>
-
-
 </main>
 
-<footer class="footer">
+<footer>
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <b data-shop-name>باسمك</b>
-        <p>حفر أسماء على المجات والبراويز والخشب، شغل بإيدينا في المنصورة.</p>
-      </div>
-      <div class="foot-col">
-        <h3>الصفحات</h3>
-        <a href="index.html">الرئيسية</a>
-        <a href="shop.html">المتجر</a>
-        <a href="about.html">عن المحل</a>
-        <a href="contact.html">تواصل</a>
-      </div>
-      <div class="foot-col">
-        <h3>تواصل</h3>
-        <a data-tel><span data-phone>0100 0000 0000</span></a>
-        <a data-wa="السلام عليكم، عايز أستفسر عن هدايا بالاسم">واتساب</a>
-        <span>المنصورة، الدقهلية</span>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span data-year></span> باسمك — كل الحقوق محفوظة.</span>
-      <span class="foot-line">شارع الجمهورية، المنصورة · السبت للخميس من 10 الصبح لـ 10 بالليل، والجمعة من 2 العصر</span>
-      <span class="credit">تصميم وتطوير · رمزو</span>
-    </div>
+    <div><b>باسمك</b><br>هدايا بالاسم — المنصورة</div>
+    <div>حفر ليزر · توصيل نفس اليوم جوه المنصورة<br><span class="demo">موقع ديمو — الأسعار والبيانات تجريبية للعرض.</span></div>
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=16"></script>
-<script src="assets/js/cloud.js?v=4"></script>
-<script src="assets/js/store.js?v=15"></script>
-<script src="assets/js/ui.js?v=16"></script>
-<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
-<script>/* الـ3D موجود على الموبايل، بس بيتحمّل بعد الصفحة عشان ميزاحمش الصور والخطوط */
-(function(){function go(){var s=document.createElement('script');s.type='module';s.src='assets/js/scene.js?v=15';document.body.appendChild(s);}
-if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});})();</script>
-<script src="assets/js/home.js?v=15"></script>
-<script src="assets/js/cart.js?v=15"></script>
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  var input=document.getElementById('nameInput');
+  var mug=document.getElementById('mugName');
+  function paint(){
+    var v=(input.value||'').trim();
+    mug.textContent=v||'اسمك';
+    var size=40;
+    if(v.length>10)size=Math.max(16,40-(v.length-10)*2.6);
+    mug.setAttribute('font-size',size.toFixed(1));
+  }
+  input.addEventListener('input',paint);
+  document.getElementById('nameGo').addEventListener('click',function(){
+    paint();
+    var v=input.value.trim();
+    if(v){document.getElementById('f-engrave').value=v;}
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  });
+
+  var sel=document.getElementById('f-item');
+  document.querySelectorAll('.ask').forEach(function(b){
+    b.addEventListener('click',function(){
+      var want=b.getAttribute('data-item');
+      Array.prototype.forEach.call(sel.options,function(o){if(o.text.indexOf(want)===0){sel.selectedIndex=o.index;}});
+      document.getElementById('order').scrollIntoView({behavior:'smooth'});
+      document.getElementById('f-name').focus({preventScroll:true});
+    });
+  });
+
+  var f=document.getElementById('orderForm');
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var name=document.getElementById('f-name').value.trim();
+    var phone=document.getElementById('f-phone').value.trim();
+    var eng=document.getElementById('f-engrave').value.trim();
+    if(!name||phone.replace(/\D/g,'').length<8){
+      (!name?document.getElementById('f-name'):document.getElementById('f-phone')).focus();
+      return;
+    }
+    document.getElementById('doneText').textContent='شكرًا '+name+'، طلبك ('+sel.value+(eng?' — حفر: '+eng:'')+') اتسجل. هنبعتلك على واتساب '+phone+' صورة الشكل قبل الحفر.';
+    document.getElementById('done').classList.add('on');
+    f.querySelectorAll('.field,button[type=submit]').forEach(function(el){el.style.display='none';});
+  });
+})();
+</script>
 </body>
 </html>

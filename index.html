@@ -3,369 +3,314 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>باسمك — هدايا بالاسم في المنصورة | حفر ليزر على مجات وبراويز</title>
-<meta name="description" content="باسمك: حفر أسماء بالليزر على مجات وبراويز ولوحات خشب في المنصورة. اكتب الاسم وشوفه على المج، توصيل نفس اليوم للطلبات قبل ٢ الظهر.">
-<link rel="icon" href="assets/img/favicon.svg">
+<title>بِسْمَك — سمك وأكل بحري · الإسكندرية</title>
+<meta name="description" content="بِسْمَك: سمك طازة وأكل بحري في الإسكندرية. بنختار من السوق كل صبح، السعر بالكيلو والوزن مكتوب، وحاسبة للكمية والسعر.">
+<meta name="theme-color" content="#06131a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306131a'/%3E%3Cpath d='M7 16c5-6 12-6 17 0-5 6-12 6-17 0z' fill='%23cfe6ee'/%3E%3C/svg%3E">
 <style>
+@font-face{font-family:'Ruq';src:url('assets/fonts/aref-ruqaa-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'Plex';src:url('assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Plex';src:url('assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Plex';src:url('assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap}
 :root{
-  --green:#12352c; --green-2:#1b4a3d; --kraft:#e4d3b6; --paper:#f7f2e8; --white:#fffdf9;
-  --brass:#c8963e; --ink:#17251f; --muted:#5f7168; --line:rgba(18,53,44,.16);
+  --deep:#06131a; --deep-2:#0a1d26; --ice:#cfe6ee; --foam:#eaf4f7; --warm:#e0a35c;
+  --line:rgba(207,230,238,.18); --muted:#8ba6b0;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:'Plex',system-ui,sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
-h1,h2,h3{margin:0;line-height:1.25;font-weight:700;letter-spacing:-.01em}
-img{max-width:100%;display:block}
+body{margin:0;background:var(--deep);color:var(--foam);font-family:'Plex',system-ui,sans-serif;font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Ruq',serif;margin:0;font-weight:700;line-height:1.28}
+img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
-.tag{display:inline-block;background:var(--green);color:#f7f2e8;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:4px;letter-spacing:.04em}
+.wrap{width:min(1220px,100% - 40px);margin-inline:auto}
+.kick{font-size:11.5px;letter-spacing:.26em;color:var(--warm);font-weight:600}
 
 /* header */
-.top{position:sticky;top:0;z-index:40;background:rgba(247,242,232,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:16px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;color:var(--green)}
-.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--green);color:var(--kraft);font-style:normal;font-weight:700}
-.nav{margin-inline-start:auto;display:flex;gap:20px;font-size:15px;font-weight:600}
-.nav a{padding-block:6px;border-bottom:2px solid transparent}
-.nav a:hover,.nav a.on{border-color:var(--brass)}
-.cta{background:var(--brass);color:#1b1205;padding:11px 18px;border-radius:6px;font-size:14px;font-weight:700;border:0;font-family:inherit;cursor:pointer}
-.cta:hover{background:#b2822f}
-@media(max-width:860px){.nav{display:none}}
+.hdr{position:fixed;inset-block-start:0;inset-inline:0;z-index:50;transition:background .4s ease}
+.hdr__in{display:flex;align-items:center;gap:22px;height:76px;width:min(1220px,100% - 40px);margin-inline:auto}
+.logo{font-family:'Ruq';font-size:26px;font-weight:700;color:#fff}
+.nav{margin-inline-start:auto;display:flex;gap:24px;font-size:14.5px;color:#b9d0d8}
+.nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border:1px solid var(--line);background:transparent;color:var(--foam);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;border-radius:2px;transition:.3s}
+.btn:hover{background:var(--foam);color:var(--deep)}
+.btn--warm{background:var(--warm);border-color:var(--warm);color:#20160a}
+.btn--warm:hover{background:#c98c46;border-color:#c98c46;color:#20160a}
+.hdr.solid{background:rgba(6,19,26,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+@media(max-width:900px){.nav{display:none}}
 
 /* hero */
-.hero{padding-block:clamp(28px,5vw,56px) clamp(36px,6vw,64px)}
-.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,48px);align-items:center}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(30px,5.6vw,54px);color:var(--green);margin-top:14px}
-.hero h1 b{color:var(--brass)}
-.hero p{color:var(--muted);font-size:clamp(15px,2.4vw,18px);max-width:44ch;margin:16px 0 24px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:6px;font-weight:700;font-size:16px;border:2px solid var(--green);cursor:pointer;font-family:inherit}
-.btn--solid{background:var(--green);color:#fff}
-.btn--solid:hover{background:var(--green-2)}
-.btn--ghost{background:transparent;color:var(--green)}
-.btn--ghost:hover{background:rgba(18,53,44,.07)}
-.hero-shot{position:relative}
-.hero-shot img{display:block;width:100%;height:auto;border-radius:10px}
-.hero-shot .stamp{position:absolute;bottom:16px;inset-inline-start:16px;background:var(--white);border-radius:6px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--green);box-shadow:0 10px 24px -16px rgba(0,0,0,.5)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--deep) center/cover no-repeat;isolation:isolate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,19,26,.72),rgba(6,19,26,.12) 45%,rgba(6,19,26,.95))}
+.hero__in{width:min(1220px,100% - 40px);margin-inline:auto;padding-block:clamp(100px,16vh,170px) clamp(60px,10vh,110px)}
+.hero h1{font-size:clamp(40px,9vw,116px);color:#fff;letter-spacing:-.02em;max-width:18ch}
+.hero h1 em{font-style:normal;color:var(--warm)}
+.hero p{color:#c6dae1;max-width:44ch;margin:20px 0 26px;font-size:clamp(15px,2.3vw,18px)}
+.hero__row{display:flex;flex-wrap:wrap;gap:10px}
+.hero__meta{display:flex;gap:8px 26px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:#8ba6b0;letter-spacing:.08em}
 
-/* strip */
-.strip{background:var(--green);color:#e9e0cd}
-.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;padding-block:16px;font-size:14.5px;font-weight:600}
-.strip span{display:flex;align-items:center;gap:9px}
-.strip span::before{content:"";width:6px;height:6px;background:var(--brass);display:block}
+/* sea to plate */
+.stp{padding-block:clamp(60px,10vw,130px);background:var(--deep-2)}
+.stp__head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,60px);align-items:end;margin-bottom:clamp(28px,5vw,54px)}
+@media(max-width:840px){.stp__head{grid-template-columns:1fr}}
+.stp__head h2{font-size:clamp(30px,5.4vw,62px);color:#fff}
+.stp__head p{margin:0;color:#a5bcc4;font-size:15.5px;max-width:46ch}
+.track{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,28px)}
+@media(max-width:860px){.track{grid-template-columns:1fr}}
+.tcard{border:1px solid var(--line);background:rgba(255,255,255,.02);display:flex;flex-direction:column}
+.tcard figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#0c1f28}
+.tcard img{width:100%;height:100%;object-fit:cover}
+.tcard .b{padding:20px 20px 24px}
+.tcard b{display:block;font-size:11px;letter-spacing:.24em;color:var(--warm);margin-bottom:10px}
+.tcard h3{font-size:22px;color:#fff;margin-bottom:8px}
+.tcard p{margin:0;color:#9db4bc;font-size:14.5px}
 
-/* preview */
-.prev{padding-block:clamp(44px,7vw,84px);background:var(--white);border-block:1px solid var(--line)}
-.prev .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:center}
-@media(max-width:900px){.prev .wrap{grid-template-columns:1fr}}
-.prev h2{font-size:clamp(24px,4.4vw,38px);color:var(--green);margin-top:12px}
-.prev p{color:var(--muted);margin:12px 0 0;max-width:44ch}
-.prevfield{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.prevfield input{flex:1;min-width:200px;font-family:inherit;font-size:16px;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
-.prevfield input:focus{outline:2px solid var(--brass);outline-offset:1px}
-.mugbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;place-items:center}
-.mugbox svg{width:100%;max-width:380px;height:auto}
-.mugname{font-family:'Plex';font-weight:700;fill:#20302a}
-.mughint{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+/* menu */
+.menu{padding-block:clamp(60px,10vw,120px)}
+.menu__head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,60px);align-items:end;margin-bottom:clamp(24px,4vw,44px)}
+@media(max-width:840px){.menu__head{grid-template-columns:1fr}}
+.menu__head h2{font-size:clamp(30px,5.4vw,62px);color:#fff}
+.menu__head p{margin:0;color:#a5bcc4;font-size:15.5px;max-width:46ch}
+.mlist{border-top:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) 96px 120px 96px;gap:clamp(8px,2vw,24px);align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.mrow h3{font-size:19px;color:#fff}
+.mrow em{font-style:normal;color:#93aab2;font-size:14px}
+.mrow .w{font-size:13.5px;color:#b7ccd3}
+.mrow .p{font-family:'Ruq';font-size:18px;color:var(--warm);text-align:end}
+.mrow button{height:38px;border:1px solid var(--line);background:transparent;color:var(--foam);font-family:inherit;font-size:13px;cursor:pointer;border-radius:2px}
+.mrow button:hover{background:var(--foam);color:var(--deep)}
+@media(max-width:820px){
+  .mrow{grid-template-columns:1fr auto;grid-template-areas:"t p" "d p" "w b";row-gap:4px}
+  .mrow h3{grid-area:t}.mrow em{grid-area:d}.mrow .w{grid-area:w}.mrow .p{grid-area:p}.mrow button{grid-area:b;justify-self:end;padding-inline:14px}
+}
 
-/* products */
-section{padding-block:clamp(48px,7vw,84px)}
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:30px}
-.head h2{font-size:clamp(24px,4.4vw,38px);color:var(--green)}
-.head p{margin:8px 0 0;color:var(--muted);max-width:48ch;font-size:15.5px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:900px){.grid3{grid-template-columns:1fr}}
-.prod{background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.prod figure{margin:0;aspect-ratio:1/1;overflow:hidden;background:var(--kraft)}
-.prod figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.prod:hover figure img{transform:scale(1.04)}
-.prod .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.prod h3{font-size:18px;color:var(--green)}
-.prod .spec{font-size:14px;color:var(--muted)}
-.prod .foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
-.prod .price{font-weight:700;color:var(--green)}
-.prod .ask{background:var(--kraft);color:var(--green);border:0;border-radius:6px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
-.prod .ask:hover{background:#d8c39f}
-
-/* steps */
-.steps{background:var(--green);color:#efe7d6}
-.steps h2{color:#fff}
-.steps .head p{color:#c2d2c9}
-.stepgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:900px){.stepgrid{grid-template-columns:1fr}}
-.step{border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:22px}
-.step b{display:block;font-size:13px;letter-spacing:.16em;color:var(--brass);margin-bottom:10px}
-.step h3{font-size:18px;color:#fff;margin-bottom:6px}
-.step p{margin:0;color:#c8d6ce;font-size:15px}
-.work{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
-@media(max-width:760px){.work{grid-template-columns:1fr}}
-.work figure{margin:0;border-radius:10px;overflow:hidden;aspect-ratio:3/2}
-.work img{width:100%;height:100%;object-fit:cover}
-
-/* order */
-.order .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,56px);align-items:start}
-@media(max-width:900px){.order .wrap{grid-template-columns:1fr}}
-.order h2{font-size:clamp(24px,4.4vw,38px);color:var(--green)}
-.order p{color:var(--muted)}
-form{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,30px)}
+/* calculator */
+.calc{background:var(--ice);color:#08202b;padding-block:clamp(50px,8vw,100px)}
+.calc h2{font-size:clamp(28px,5vw,56px)}
+.calc__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,56px);align-items:start;margin-top:clamp(20px,3vw,34px)}
+@media(max-width:900px){.calc__grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid rgba(8,32,43,.14);padding:clamp(18px,3vw,30px);border-radius:2px}
 .field{display:grid;gap:6px;margin-bottom:14px}
-.field label{font-size:14px;font-weight:600;color:var(--green)}
-.field input,.field select,.field textarea{font-family:inherit;font-size:16px;padding:13px;border:1px solid var(--line);border-radius:6px;background:var(--paper);width:100%;color:var(--ink)}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--brass);outline-offset:1px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{font-size:12.5px;letter-spacing:.08em;color:#4a6b77}
+.field input,.field select,.field textarea{font-family:inherit;font-size:16px;padding:12px;border:1px solid rgba(8,32,43,.2);background:#f7fbfc;width:100%;color:#08202b;border-radius:2px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #0a3b4c;outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:540px){.two{grid-template-columns:1fr}}
-form button{width:100%;padding:15px;border:0;border-radius:6px;background:var(--green);color:#fff;font-family:inherit;font-weight:700;font-size:16.5px;cursor:pointer;margin-top:6px}
-form button:hover{background:var(--green-2)}
-.done{display:none;text-align:center;padding:22px 6px}
+.sum{border:1px solid rgba(8,32,43,.2);background:#f7fbfc;padding:18px;border-radius:2px;margin-bottom:16px}
+.sum__row{display:flex;justify-content:space-between;gap:12px;padding-block:7px;font-size:14.5px;color:#3c5f6b}
+.sum__row + .sum__row{border-top:1px solid rgba(8,32,43,.12)}
+.sum__row b{font-family:'Ruq';font-size:20px;color:#08202b}
+.calc button.submit{width:100%;height:50px;border:0;background:#08202b;color:#eaf4f7;font-family:inherit;font-weight:600;font-size:16px;cursor:pointer;border-radius:2px}
+.calc button.submit:hover{background:#0d3343}
+.done{display:none;padding:16px 2px}
 .done.on{display:block}
-.done b{display:block;font-size:20px;color:var(--green);margin-bottom:8px}
-.done p{color:var(--muted);margin:0;font-size:15px}
+.done b{display:block;font-family:'Ruq';font-size:20px;margin-bottom:6px}
+.done p{margin:0;color:#3c5f6b;font-size:14.5px}
+.note{font-size:12.5px;color:#4a6b77;margin:10px 0 0}
 
-/* footer */
-footer{background:var(--green);color:#bccbc3;padding-block:36px;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
-footer b{color:#fff;font-size:18px}
-.demo{color:#8fa79c;font-size:12.5px}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
-@media print{.reveal{opacity:1!important;transform:none!important}}
+/* quote band */
+.band{position:relative;height:clamp(300px,60vh,560px);background:var(--deep) center/cover no-repeat}
+.band__in{position:absolute;inset-block-end:clamp(22px,5vw,54px);inset-inline-start:clamp(20px,5vw,60px);max-width:min(620px,86%)}
+.band__in h2{font-size:clamp(26px,4.6vw,50px);color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.band__in p{margin:10px 0 0;color:#d7e6ea;font-size:15px}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,19,26,.1),rgba(6,19,26,.7))}
+
+footer{background:var(--deep);border-top:1px solid var(--line);padding-block:34px;font-size:13px;color:#8ba6b0}
+footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer b{font-family:'Ruq';font-size:19px;color:#fff}
+.demo{font-size:11.5px;color:#6d858e}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .85s ease,transform .85s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+@media print{.rv{opacity:1!important;transform:none!important}.hdr{position:static}}
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html"><i>ب</i> باسمك</a>
+<header class="hdr" id="hdr">
+  <div class="hdr__in">
+    <a class="logo" href="#top">بِسْمَك</a>
     <nav class="nav">
-      <a class="on" href="index.html">الرئيسية</a>
-      <a href="shop.html">المتجر</a>
-      <a href="about.html">عن المحل</a>
-      <a href="contact.html">تواصل</a>
+      <a href="#track">من البحر للطبق</a>
+      <a href="#menu">المنيو</a>
+      <a href="#calc">احسب طلبك</a>
     </nav>
-    <a class="cta" href="#order">اطلب اسمك</a>
+    <a class="btn btn--warm" href="#calc">اطلب سمك</a>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <div class="reveal">
-        <span class="tag">حفر ليزر · وسط المنصورة</span>
-        <h1>اسمك بيتحفر <b>ويفضل معاك</b> سنين.</h1>
-        <p>بنحفر بالليزر على مجات وبراويز ولوحات خشب في المنصورة. اكتب الاسم تحت، شوفه على المج، وبعدها ابعت الطلب على واتساب.</p>
-        <div class="hero-actions">
-          <a class="btn btn--solid" href="#preview">اكتب الاسم وشوفه</a>
-          <a class="btn btn--ghost" href="shop.html">شوف المتجر</a>
-        </div>
+<main id="top">
+  <section class="hero" style="background-image:url('assets/img/bsm-hero.webp')">
+    <div class="hero__in">
+      <span class="kick">سمك وأكل بحري · الإسكندرية</span>
+      <h1>السمك اللي بنشوفه<br><em>الصبح</em>، بناكله بالليل.</h1>
+      <p>بننزل السوق كل يوم ٥ الصبح، ونختار بالعين واليد. السعر بالكيلو مكتوب على كل صنف، والوزن بتشوفه على الميزان قبل ما يتنضّف.</p>
+      <div class="hero__row">
+        <a class="btn btn--warm" href="#menu">شوف المنيو</a>
+        <a class="btn" href="#calc">احسب طلبك</a>
       </div>
-      <div class="hero-shot reveal">
-        <img src="assets/img/bm-hero.webp" alt="مج سيراميك أبيض محفور عليه زخرفة بالليزر" width="1121" height="1402" style="width:100%;height:auto" fetchpriority="high">
-        <span class="stamp">حفر ليزر · تسليم ٢٤–٤٨ ساعة</span>
+      <div class="hero__meta">
+        <span>طازة كل يوم</span><span>السعر بالكيلو</span><span>تنضيف وتقطيع مجانًا</span>
       </div>
     </div>
   </section>
 
-  <div class="strip">
+  <section class="stp" id="track">
     <div class="wrap">
-      <span>توصيل نفس اليوم داخل المنصورة قبل ٢ الظهر</span>
-      <span>تغليف هدية وكارت إهداء مجانًا</span>
-      <span>الدفع عند الاستلام</span>
-    </div>
-  </div>
-
-  <section class="prev" id="preview">
-    <div class="wrap">
-      <div class="reveal">
-        <span class="tag">معاينة قبل الحفر</span>
-        <h2>اكتب الاسم، وشوفه على المج.</h2>
-        <p>المعاينة دي بالخط اللي بنحفر بيه. الاسم الطويل بيتصغّر تلقائي عشان يبان زي ما هيطلع على الخامة.</p>
-        <div class="prevfield">
-          <input id="nameInput" type="text" maxlength="18" placeholder="اكتب الاسم هنا" aria-label="الاسم اللي عايز تحفره">
-          <button class="btn btn--solid" id="nameGo" type="button">احفره</button>
-        </div>
-        <p class="mughint" style="text-align:start">بالعربي أو الإنجليزي — الحفر بياخد ٢٤ لـ ٤٨ ساعة بعد تأكيد الشكل.</p>
+      <div class="stp__head rv">
+        <h2>من البحر للطبق</h2>
+        <p>تلات محطات بس. كل واحدة ليها وقت، والساعة بتفرق في الطعم أكتر من أي توابل.</p>
       </div>
-      <div class="reveal">
-        <div class="mugbox">
-          <svg viewBox="0 0 360 300" role="img" aria-label="معاينة الاسم على مج">
-            <defs>
-              <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f2ece1"/><stop offset="1" stop-color="#d9cdb8"/>
-              </linearGradient>
-            </defs>
-            <ellipse cx="176" cy="268" rx="118" ry="14" fill="#000" opacity=".07"/>
-            <path d="M236 92h20c24 0 40 17 40 40s-16 40-40 40h-20" fill="none" stroke="#cfc3ad" stroke-width="16" stroke-linecap="round"/>
-            <path d="M52 66h184v150a40 40 0 0 1-40 40H92a40 40 0 0 1-40-40z" fill="url(#mg)" stroke="#cfc3ad" stroke-width="2"/>
-            <ellipse cx="144" cy="66" rx="92" ry="15" fill="#fbf7ef" stroke="#cfc3ad" stroke-width="2"/>
-            <text id="mugName" class="mugname" x="144" y="170" text-anchor="middle" font-size="40">اسمك</text>
-            <text x="144" y="200" text-anchor="middle" font-size="11" fill="#8d9a93" letter-spacing="3">LASER ENGRAVED</text>
-          </svg>
-        </div>
-        <p class="mughint">دي معاينة تقريبية على الشاشة، والشكل النهائي بنبعتلك صورة له على واتساب قبل الحفر.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="products">
-    <div class="wrap">
-      <div class="head reveal">
-        <div>
-          <span class="tag">الأقسام</span>
-          <h2 style="margin-top:12px">بنحفر على إيه؟</h2>
-          <p>أربع حاجات بنشتغل عليها أكتر من غيرها، وكل واحدة فيها مقاسات وأشكال مختلفة. الأسعار على واتساب حسب الاسم والخامة.</p>
-        </div>
-        <a class="btn btn--ghost" href="shop.html">المتجر كله</a>
-      </div>
-      <div class="grid3">
-        <article class="prod reveal">
-          <figure><img src="assets/img/bm-p1.webp" alt="مج سيراميك أبيض بحفر اسم" loading="lazy" width="1200" height="1200"></figure>
-          <div class="body">
-            <h3>مج سيراميك</h3>
-            <span class="spec">٣٣٠ مل · حفر ليزر على السيراميك · بيتغسل في المية</span>
-            <div class="foot"><span class="price">من ٢٢٠ ج.م</span><button class="ask" data-item="مج سيراميك">اطلب</button></div>
-          </div>
+      <div class="track">
+        <article class="tcard rv">
+          <figure><img src="assets/img/bsm-boat.webp" alt="مركب صيد الفجر وكراتين التلج" loading="lazy"></figure>
+          <div class="b"><b>٥ الصبح</b><h3>المركب</h3><p>بنستلم من مراكب المكس وأنفوشي قبل ما الشمس تطلع، والسمك بيتحط على تلج في نفس الدقيقة.</p></div>
         </article>
-        <article class="prod reveal">
-          <figure><img src="assets/img/bm-p2.webp" alt="برواز خشب محفور عليه زخرفة" loading="lazy" width="1200" height="1200"></figure>
-          <div class="body">
-            <h3>برواز خشب</h3>
-            <span class="spec">١٥×٢٠ أو ٢٠×٢٥ · خشب موسكي · زجاج</span>
-            <div class="foot"><span class="price">من ٣٥٠ ج.م</span><button class="ask" data-item="برواز خشب">اطلب</button></div>
-          </div>
+        <article class="tcard rv">
+          <figure><img src="assets/img/bsm-hero.webp" alt="سمك طازة على تلج مع ليمون" loading="lazy"></figure>
+          <div class="b"><b>١١ الصبح</b><h3>الفرز والتنضيف</h3><p>بنفرز بالخياشيم والعين، واللي مش طازة بيتشال. التنضيف والتقطيع قدامك على الرخامة.</p></div>
         </article>
-        <article class="prod reveal">
-          <figure><img src="assets/img/bm-p3.webp" alt="ميدالية ستانلس محفورة على ميدالية مفاتيح" loading="lazy" width="1200" height="1200"></figure>
-          <div class="body">
-            <h3>ميدالية مفاتيح</h3>
-            <span class="spec">ستانلس ستيل · الاسم على الوشين · علبة صغيرة</span>
-            <div class="foot"><span class="price">من ١٥٠ ج.م</span><button class="ask" data-item="ميدالية مفاتيح">اطلب</button></div>
-          </div>
+        <article class="tcard rv">
+          <figure><img src="assets/img/bsm-p1.webp" alt="سمك مشوي على طبق داكن" loading="lazy"></figure>
+          <div class="b"><b>٧ بالليل</b><h3>الشوي والطبق</h3><p>على الفحم بزيت وليمون وبس. بنشوي على حسب الوزن، والطبق بيطلع في نفس الحلة اللي اتعمل فيها.</p></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="steps">
+  <section class="menu" id="menu">
     <div class="wrap">
-      <div class="head reveal">
-        <div>
-          <span class="tag" style="background:var(--brass);color:#1b1205">إزاي بنشتغل</span>
-          <h2 style="margin-top:12px">من الاسم للهدية في يومين.</h2>
-          <p>مفيش حفر قبل ما تشوف الشكل وتوافق عليه.</p>
-        </div>
+      <div class="menu__head rv">
+        <h2>المنيو بالكيلو</h2>
+        <p>الأسعار للكيلو قبل التنضيف. الوزن الصافي بعد التنضيف بيقل ٢٥–٣٥٪ حسب الصنف، وبنقولك الرقم قبل ما تدفع.</p>
       </div>
-      <div class="stepgrid">
-        <div class="step reveal"><b>٠١</b><h3>تختار الحاجة</h3><p>مج، برواز، لوحة خشب، أو ميدالية. كل منتج مكتوب عليه المقاس والخامة.</p></div>
-        <div class="step reveal"><b>٠٢</b><h3>تبعت الاسم</h3><p>بتكتب الاسم والكمية على واتساب، وإحنا بنبعتلك صورة الشكل قبل الحفر.</p></div>
-        <div class="step reveal"><b>٠٣</b><h3>نحفر ونجهز</h3><p>الحفر بياخد من يوم ليومين، وبنجهز التغليف ونسلم في المنصورة أو نشحن.</p></div>
-      </div>
-      <div class="work">
-        <figure class="reveal"><img src="assets/img/bm-hero.webp" alt="مج محفور على ترابيزة الورشة" loading="lazy" width="1600" height="2000"></figure>
-        <figure class="reveal"><img src="assets/img/bm-work.webp" alt="ماكينة حفر ليزر بتحفر برواز خشب" loading="lazy" width="1600" height="1067"></figure>
+      <div class="mlist" id="mlist">
+        <div class="mrow rv"><h3>قاروص</h3><em>شوي على الفحم أو مقلي</em><span class="w">٤٠٠–٦٠٠ جم للسمكة</span><span class="p">٣٤٠ ج/كجم</span><button data-item="قاروص" data-price="340">اطلب</button></div>
+        <div class="mrow rv"><h3>دنيس</h3><em>شوي بزيت وليمون</em><span class="w">٣٥٠–٥٠٠ جم</span><span class="p">٣٨٠ ج/كجم</span><button data-item="دنيس" data-price="380">اطلب</button></div>
+        <div class="mrow rv"><h3>جمبري جامبو</h3><em>مشوي أو بالثوم</em><span class="w">٢٥–٣٠ قطعة/كجم</span><span class="p">٦٥٠ ج/كجم</span><button data-item="جمبري جامبو" data-price="650">اطلب</button></div>
+        <div class="mrow rv"><h3>كاليماري</h3><em>مقلي أو مشوي</em><span class="w">منظّف جاهز</span><span class="p">٢٩٠ ج/كجم</span><button data-item="كاليماري" data-price="290">اطلب</button></div>
+        <div class="mrow rv"><h3>محار (أويستر)</h3><em>طازة على التلج</em><span class="w">بالقطعة</span><span class="p">٤٥ ج/قطعة</span><button data-item="محار" data-price="45" data-unit="قطعة">اطلب</button></div>
+        <div class="mrow rv"><h3>سي فود سوپ</h3><em>جمبري ومحار في شوربة</em><span class="w">طبق ٤٠٠ مل</span><span class="p">١٤٠ ج/طبق</span><button data-item="سي فود سوپ" data-price="140" data-unit="طبق">اطلب</button></div>
       </div>
     </div>
   </section>
 
-  <section class="order" id="order">
+  <section class="band" style="background-image:url('assets/img/bsm-boat.webp')">
+    <div class="band__in">
+      <h2>بنشتري اللي يكفي اليوم.<br>مش أكتر.</h2>
+      <p>لو الصنف خلص، خلص. بنكتب كل يوم على الصفحة اللي ناقص، ومش بنبيع حاجة متبقية من امبارح.</p>
+    </div>
+  </section>
+
+  <section class="calc" id="calc">
     <div class="wrap">
-      <div class="reveal">
-        <span class="tag">الطلب</span>
-        <h2 style="margin-top:12px">عندك اسم في دماغك؟</h2>
-        <p>ابعتلنا الاسم والمناسبة وإحنا نقترح عليك الخامة والشكل والسعر قبل ما نبدأ. الدفع عند الاستلام، والتوصيل جوه المنصورة نفس اليوم للطلبات اللي بتوصل قبل ٢ الظهر.</p>
-        <p style="font-size:14.5px">الشحن لبقية المحافظات بيتم خلال ٣–٥ أيام عمل، وبنبعت رقم تتبع على واتساب.</p>
+      <div class="rv">
+        <span class="kick" style="color:#0a3b4c">الحاسبة</span>
+        <h2 style="margin-top:12px">احسب طلبك قبل ما تكلمنا.</h2>
       </div>
-      <form id="orderForm" novalidate class="reveal">
-        <div class="field">
-          <label for="f-name">الاسم</label>
-          <input id="f-name" required placeholder="اسمك">
-        </div>
-        <div class="two">
-          <div class="field">
-            <label for="f-phone">الموبايل (واتساب)</label>
-            <input id="f-phone" inputmode="tel" required placeholder="01xxxxxxxxx">
-          </div>
-          <div class="field">
-            <label for="f-item">الحاجة</label>
-            <select id="f-item">
-              <option>مج سيراميك — من ٢٢٠ ج.م</option>
-              <option>برواز خشب — من ٣٥٠ ج.م</option>
-              <option>ميدالية مفاتيح — من ١٥٠ ج.م</option>
-              <option>لوحة خشب — من ٤٠٠ ج.م</option>
-              <option>لسه مش قررت</option>
+      <div class="calc__grid">
+        <div class="card rv">
+          <div class="field"><label for="c-item">الصنف</label>
+            <select id="c-item">
+              <option data-price="340" data-unit="كجم">قاروص — ٣٤٠ ج/كجم</option>
+              <option data-price="380" data-unit="كجم">دنيس — ٣٨٠ ج/كجم</option>
+              <option data-price="650" data-unit="كجم">جمبري جامبو — ٦٥٠ ج/كجم</option>
+              <option data-price="290" data-unit="كجم">كاليماري — ٢٩٠ ج/كجم</option>
+              <option data-price="45" data-unit="قطعة">محار — ٤٥ ج/قطعة</option>
+              <option data-price="140" data-unit="طبق">سي فود سوپ — ١٤٠ ج/طبق</option>
             </select>
           </div>
+          <div class="two">
+            <div class="field"><label for="c-qty">الكمية</label><input id="c-qty" type="number" min="1" step="0.5" value="1"></div>
+            <div class="field"><label for="c-cook">التحضير</label>
+              <select id="c-cook"><option data-add="0">شوي على الفحم</option><option data-add="25">مقلي</option><option data-add="0">تنضيف وتقطيع بس</option></select>
+            </div>
+          </div>
+          <div class="sum">
+            <div class="sum__row"><span>الصنف</span><span id="sItem">قاروص</span></div>
+            <div class="sum__row"><span>الكمية × السعر</span><span id="sBase">٣٤٠ ج.م</span></div>
+            <div class="sum__row"><span>التحضير</span><span id="sCook">مجانًا</span></div>
+            <div class="sum__row"><span>الإجمالي التقديري</span><b id="sTotal">٣٤٠ ج.م</b></div>
+          </div>
+          <p class="note">التقدير قبل الوزن النهائي. الوزن الصافي بعد التنضيف بيتحدد على الميزان قدامك.</p>
         </div>
-        <div class="field">
-          <label for="f-engrave">الاسم اللي هيتحفر</label>
-          <input id="f-engrave" maxlength="18" placeholder="مثال: مريم">
+        <div class="card rv">
+          <form id="orderForm" novalidate>
+            <div class="two">
+              <div class="field"><label for="f-name">الاسم</label><input id="f-name" required placeholder="اسمك"></div>
+              <div class="field"><label for="f-phone">الموبايل (واتساب)</label><input id="f-phone" inputmode="tel" required placeholder="01xxxxxxxxx"></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="f-when">الاستلام</label>
+                <select id="f-when"><option>النهاردة بالليل</option><option>بكرة الظهر</option><option>بكرة بالليل</option><option>توصيل</option></select>
+              </div>
+              <div class="field"><label for="f-people">عدد الأفراد</label>
+                <select id="f-people"><option>٢</option><option>٣</option><option>٤</option><option>٦</option><option>٨</option></select>
+              </div>
+            </div>
+            <div class="field"><label for="f-note">ملاحظة (اختياري)</label><textarea id="f-note" rows="2" placeholder="حجم السمكة المفضل، أو أي تعديل"></textarea></div>
+            <button class="submit" type="submit">ابعت الطلب</button>
+            <div class="done" id="done" role="status" aria-live="polite"><b>وصلنا طلبك</b><p id="doneText"></p></div>
+          </form>
         </div>
-        <div class="field">
-          <label for="f-note">المناسبة أو ملاحظة (اختياري)</label>
-          <textarea id="f-note" rows="3" placeholder="عيد ميلاد، تخرج، أو أي تفاصيل تحبها"></textarea>
-        </div>
-        <button type="submit">ابعت الطلب</button>
-        <div class="done" id="done" role="status" aria-live="polite"><b>وصلنا طلبك</b><p id="doneText"></p></div>
-      </form>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div><b>باسمك</b><br>هدايا بالاسم — المنصورة</div>
-    <div>حفر ليزر · توصيل نفس اليوم جوه المنصورة<br><span class="demo">موقع ديمو — الأسعار والبيانات تجريبية للعرض.</span></div>
+  <div class="wrap in">
+    <div><b>بِسْمَك</b> — سمك وأكل بحري · الإسكندرية</div>
+    <div class="demo">موقع ديمو — الأسعار والبيانات تجريبية للعرض.</div>
   </div>
 </footer>
 
 <script>
 (function(){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  var hdr=document.getElementById('hdr');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  window.addEventListener('scroll',function(){hdr.classList.toggle('solid',window.scrollY>40);},{passive:true});
 
-  var input=document.getElementById('nameInput');
-  var mug=document.getElementById('mugName');
-  function paint(){
-    var v=(input.value||'').trim();
-    mug.textContent=v||'اسمك';
-    var size=40;
-    if(v.length>10)size=Math.max(16,40-(v.length-10)*2.6);
-    mug.setAttribute('font-size',size.toFixed(1));
+  var sel=document.getElementById('c-item');
+  var qty=document.getElementById('c-qty');
+  var cook=document.getElementById('c-cook');
+  function ar(n){return n.toLocaleString('ar-EG');}
+  function calc(){
+    var opt=sel.options[sel.selectedIndex];
+    var price=parseInt(opt.getAttribute('data-price'),10);
+    var unit=opt.getAttribute('data-unit')||'كجم';
+    var q=parseFloat(qty.value)||0;
+    var base=price*q;
+    var add=parseInt(cook.options[cook.selectedIndex].getAttribute('data-add'),10)||0;
+    var cookCost=add*q;
+    var total=Math.round(base+cookCost);
+    document.getElementById('sItem').textContent=opt.text.split('—')[0].trim()+' ('+q+' '+unit+')';
+    document.getElementById('sBase').textContent=ar(Math.round(base))+' ج.م';
+    document.getElementById('sCook').textContent=cookCost>0?ar(Math.round(cookCost))+' ج.م':'مجانًا';
+    document.getElementById('sTotal').textContent=ar(total)+' ج.م';
+    return {total:total,label:opt.text.split('—')[0].trim(),q:q,unit:unit};
   }
-  input.addEventListener('input',paint);
-  document.getElementById('nameGo').addEventListener('click',function(){
-    paint();
-    var v=input.value.trim();
-    if(v){document.getElementById('f-engrave').value=v;}
-    document.getElementById('order').scrollIntoView({behavior:'smooth'});
-  });
+  [sel,qty,cook].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});
 
-  var sel=document.getElementById('f-item');
-  document.querySelectorAll('.ask').forEach(function(b){
+  document.querySelectorAll('.mrow button').forEach(function(b){
     b.addEventListener('click',function(){
-      var want=b.getAttribute('data-item');
-      Array.prototype.forEach.call(sel.options,function(o){if(o.text.indexOf(want)===0){sel.selectedIndex=o.index;}});
-      document.getElementById('order').scrollIntoView({behavior:'smooth'});
+      var name=b.getAttribute('data-item');
+      Array.prototype.forEach.call(sel.options,function(o){if(o.text.indexOf(name)===0)sel.selectedIndex=o.index;});
+      calc();
+      document.getElementById('calc').scrollIntoView({behavior:'smooth'});
       document.getElementById('f-name').focus({preventScroll:true});
     });
   });
+  calc();
 
   var f=document.getElementById('orderForm');
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
-    var name=document.getElementById('f-name').value.trim();
-    var phone=document.getElementById('f-phone').value.trim();
-    var eng=document.getElementById('f-engrave').value.trim();
-    if(!name||phone.replace(/\D/g,'').length<8){
-      (!name?document.getElementById('f-name'):document.getElementById('f-phone')).focus();
-      return;
-    }
-    document.getElementById('doneText').textContent='شكرًا '+name+'، طلبك ('+sel.value+(eng?' — حفر: '+eng:'')+') اتسجل. هنبعتلك على واتساب '+phone+' صورة الشكل قبل الحفر.';
+    var n=document.getElementById('f-name').value.trim(), p=document.getElementById('f-phone').value.trim();
+    if(!n||p.replace(/\D/g,'').length<8){(!n?document.getElementById('f-name'):document.getElementById('f-phone')).focus();return;}
+    var r=calc();
+    document.getElementById('doneText').textContent='شكرًا '+n+'، طلبك اتسجل: '+r.label+' — '+r.q+' '+r.unit+' ('+cook.options[cook.selectedIndex].text+') بـ'+ar(r.total)+' ج.م تقديري، '+document.getElementById('f-when').value+'. هنبعتلك على واتساب '+p+' لتأكيد الوزن والميعاد.';
     document.getElementById('done').classList.add('on');
-    f.querySelectorAll('.field,button[type=submit]').forEach(function(el){el.style.display='none';});
+    f.querySelectorAll('.field,button.submit').forEach(function(el){el.style.display='none';});
   });
 })();
 </script>

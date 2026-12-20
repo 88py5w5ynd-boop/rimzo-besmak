@@ -38,6 +38,7 @@ a{color:inherit;text-decoration:none}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--deep) center/cover no-repeat;isolation:isolate}
+@media(max-width:760px){.hero{background-image:url('assets/img/bsm-hero-p.webp');background-position:center 35%;min-height:88svh}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,19,26,.72),rgba(6,19,26,.12) 45%,rgba(6,19,26,.95))}
 .hero__in{width:min(1220px,100% - 40px);margin-inline:auto;padding-block:clamp(100px,16vh,170px) clamp(60px,10vh,110px)}
 .hero h1{font-size:clamp(40px,9vw,116px);color:#fff;letter-spacing:-.02em;max-width:18ch}
